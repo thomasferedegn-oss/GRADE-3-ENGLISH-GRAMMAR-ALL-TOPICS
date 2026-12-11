@@ -1,0 +1,2552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YT Tutorial Center for Kids – Grade 3 English Grammar Quiz</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Ethiopic', sans-serif;
+    }
+    .ethiopic {
+      font-family: 'Noto Sans Ethiopic', 'Inter', sans-serif;
+    }
+    /* Smooth custom scrollbar for question navigator */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-slide {
+      animation: fadeSlide 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-sky-50 via-indigo-50 to-amber-50 min-h-screen text-slate-800 flex flex-col">
+
+  <!-- Top Branding Header -->
+  <header class="bg-white/95 backdrop-blur-md border-b border-indigo-100 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand & SVG Emblem -->
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-amber-500 p-0.5 shadow-md shrink-0">
+          <div class="w-full h-full bg-white rounded-[14px] flex items-center justify-center">
+            <svg class="w-8 h-8 text-indigo-600" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="YT Tutorial Center Logo">
+              <circle cx="32" cy="32" r="28" fill="#EFF6FF" stroke="#4F46E5" stroke-width="3"/>
+              <path d="M16 26L32 18L48 26L32 34L16 26Z" fill="#4F46E5"/>
+              <path d="M22 30V40C22 43 26.5 46 32 46C37.5 46 42 43 42 40V30" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="48" cy="26" r="2.5" fill="#EF4444"/>
+              <path d="M48 28.5V37" stroke="#EF4444" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="font-extrabold text-base sm:text-lg text-indigo-950 tracking-tight">YT TUTORIAL CENTER FOR KIDS</h1>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">Grade 3 English</span>
+          </div>
+          <p class="text-xs text-slate-500 font-medium">Tel: <span class="text-indigo-700 font-semibold">0938017837</span> • Comprehensive Grammar Assessment (180 Items)</p>
+        </div>
+      </div>
+
+      <!-- Right Controls: Narrator & Teacher Dashboard -->
+      <div class="flex items-center gap-2">
+        <button id="toggleVoiceBtn" type="button" onclick="toggleVoiceAuto()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition shadow-sm" title="Toggle British Female Narrator">
+          <span id="voiceStatusDot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>🇬🇧 British Narrator: <strong id="voiceAutoLabel">ON</strong></span>
+        </button>
+
+        <button type="button" onclick="openTeacherDashboard()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 transition shadow-sm">
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+          <span>Teacher Dashboard</span>
+          <span id="dashboardCountBadge" class="ml-1 px-1.5 py-0.2 text-[10px] rounded-full bg-amber-400 text-slate-900 font-bold">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+
+    <!-- Custom Non-Blocking Toast / Message Banner -->
+    <div id="toastBanner" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700 flex items-start gap-3 animate-fade-slide">
+      <span id="toastIcon" class="text-lg">ℹ️</span>
+      <div class="text-xs leading-relaxed" id="toastMessage"></div>
+      <button type="button" onclick="hideToast()" class="text-slate-400 hover:text-white text-sm font-bold ml-auto">✕</button>
+    </div>
+
+    <!-- SCREEN 1: WELCOME & STUDENT IDENTIFICATION -->
+    <section id="startScreen" class="max-w-3xl mx-auto bg-white rounded-3xl shadow-xl border border-indigo-100 overflow-hidden animate-fade-slide">
+      <div class="bg-gradient-to-r from-indigo-600 via-blue-600 to-indigo-700 px-6 py-8 text-white">
+        <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-semibold tracking-wide uppercase mb-3">English for Ethiopia • Units 1–10</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">Grade 3 Interactive Grammar Assessment</h2>
+        <p class="mt-2 text-indigo-100 text-sm sm:text-base">Master all 12 grammar topics (180 questions) with instant irreversible feedback, a British female voice narrator, and detailed English &amp; Amharic explanations.</p>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6">
+        <!-- Student Identification Fields -->
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-4">
+          <h3 class="text-sm font-bold text-slate-800 uppercase tracking-wider flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-xs">1</span>
+            Student Identification (Required)
+          </h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="studentNameInput" class="block text-xs font-bold text-slate-700 mb-1.5">Full Name <span class="text-rose-500">*</span></label>
+              <input id="studentNameInput" type="text" placeholder="e.g., Abebe Kebede Tadesse" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" />
+            </div>
+            <div>
+              <label for="studentIdInput" class="block text-xs font-bold text-slate-700 mb-1.5">Student ID Number <span class="text-rose-500">*</span></label>
+              <input id="studentIdInput" type="text" placeholder="e.g., G3-2026-014" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" />
+            </div>
+          </div>
+
+          <!-- Optional Topic Scope Selector -->
+          <div>
+            <label for="topicScopeSelect" class="block text-xs font-bold text-slate-700 mb-1.5">Select Quiz Scope</label>
+            <select id="topicScopeSelect" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="ALL">All 12 Grammar Topics (Complete 180 Questions)</option>
+              <option value="0">Topic 1 (Unit 1): Asking for &amp; Giving Permission (15 Questions)</option>
+              <option value="1">Topic 2 (Unit 1): Capitalization &amp; End Punctuation (15 Questions)</option>
+              <option value="2">Topic 3 (Unit 2): Time Conjunctions – before, after, then (15 Questions)</option>
+              <option value="3">Topic 4 (Unit 3): Expressing Possession – has / have (15 Questions)</option>
+              <option value="4">Topic 5 (Unit 3): Articles – a, an, the, Zero Article (15 Questions)</option>
+              <option value="5">Topic 6 (Unit 4): Present Continuous Tense (15 Questions)</option>
+              <option value="6">Topic 7 (Unit 4): Countable &amp; Uncountable Nouns / Quantifiers (15 Questions)</option>
+              <option value="7">Topic 8 (Unit 5): Singular &amp; Plural Noun Formation (15 Questions)</option>
+              <option value="8">Topic 9 (Unit 7): Simple Present Tense &amp; Telling Time (15 Questions)</option>
+              <option value="9">Topic 10 (Unit 8): Wh-Questions &amp; Sentence Word Order (15 Questions)</option>
+              <option value="10">Topic 11 (Unit 9): Simple Future Tense – will, shall, going to (15 Questions)</option>
+              <option value="11">Topic 12 (Units 6 &amp; 10): Comparison &amp; Contrast (15 Questions)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Quiz Instructions Box -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+            <div class="font-bold mb-1">🔒 Irreversible Answers</div>
+            <p class="text-emerald-800">Once you click an option, your choice is locked immediately and graded on the spot.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-indigo-50 border border-indigo-200 text-indigo-900">
+            <div class="font-bold mb-1">🇬🇧 British Female Narrator</div>
+            <p class="text-indigo-800">Listen to every question and feedback read aloud clearly with a British accent.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900">
+            <div class="font-bold mb-1">🇪🇹 Bilingual Explanations</div>
+            <p class="text-amber-800">Every item includes detailed grammar explanations in both English and Amharic.</p>
+          </div>
+        </div>
+
+        <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <button type="button" onclick="testBritishVoice()" class="w-full sm:w-auto px-5 py-3 rounded-xl border border-indigo-200 text-indigo-700 font-semibold text-sm hover:bg-indigo-50 transition flex items-center justify-center gap-2">
+            <span>🔊 Test British Narrator Voice</span>
+          </button>
+
+          <button id="startQuizBtn" type="button" onclick="startQuiz()" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white font-bold text-base shadow-lg shadow-indigo-200 transition transform active:scale-95 flex items-center justify-center gap-2">
+            <span>Start Quiz Now</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: ACTIVE QUIZ INTERFACE -->
+    <section id="quizScreen" class="hidden space-y-5 animate-fade-slide">
+      <!-- Top Status Bar -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-indigo-100 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white font-bold flex items-center justify-center text-sm" id="studentInitials">ST</div>
+          <div>
+            <div class="text-sm font-bold text-slate-900" id="displayStudentName">Student Name</div>
+            <div class="text-xs text-slate-500">ID: <span id="displayStudentId" class="font-semibold text-slate-700">---</span></div>
+          </div>
+        </div>
+
+        <!-- Live Score & Progress -->
+        <div class="flex items-center gap-4 flex-wrap">
+          <div class="px-3.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-800">
+            Score: <span id="liveScoreText">0</span> / <span id="totalQuestionsText">180</span>
+          </div>
+          <div class="px-3.5 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-xs font-bold text-indigo-800">
+            Answered: <span id="answeredCountText">0</span> / <span id="totalQuestionsText2">180</span>
+          </div>
+          <button type="button" onclick="openJumperModal()" class="px-3.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-xs font-bold transition">
+            📑 Jump to Question
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+        <div id="progressBarFill" class="bg-gradient-to-r from-indigo-600 to-emerald-500 h-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- Main Question Card -->
+      <div class="bg-white rounded-3xl shadow-lg border border-indigo-100 p-5 sm:p-8 space-y-6">
+        <!-- Topic Pill & Question Counter -->
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <span id="questionTopicBadge" class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">
+            Topic 1
+          </span>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold text-slate-500">Question <span id="currentQNum" class="text-indigo-700 text-sm">1</span> of <span id="totalQNum">180</span></span>
+            <button type="button" onclick="narrateCurrentQuestion()" class="p-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition" title="Listen to Question (British Female Voice)">
+              🔊
+            </button>
+          </div>
+        </div>
+
+        <!-- Question Prompt -->
+        <div>
+          <h3 id="questionStemText" class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed">
+            Question text goes here...
+          </h3>
+          <p id="lockStatusHint" class="text-xs text-slate-500 mt-1.5">
+            Select one option below. Your selection is final and cannot be changed.
+          </p>
+        </div>
+
+        <!-- Clickable Option Buttons (Matching items in clean responsive grid/row) -->
+        <div id="optionsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <!-- Buttons injected dynamically -->
+        </div>
+
+        <!-- Instant Bilingual Feedback Panel -->
+        <div id="feedbackPanel" class="hidden rounded-2xl p-5 border-2 space-y-3 animate-fade-slide">
+          <div class="flex items-center justify-between gap-2">
+            <div id="feedbackVerdict" class="font-extrabold text-base flex items-center gap-2"></div>
+            <button type="button" onclick="narrateExplanation()" class="px-3 py-1.5 rounded-xl bg-white/80 hover:bg-white text-xs font-bold text-slate-800 border border-slate-300 shadow-sm transition">
+              🔊 Read Explanation
+            </button>
+          </div>
+          <div class="space-y-2.5 text-sm leading-relaxed">
+            <div class="bg-white/90 p-3.5 rounded-xl border border-slate-200/80">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 block mb-1">🇬🇧 English Explanation:</span>
+              <p id="explanationEnText" class="text-slate-800"></p>
+            </div>
+            <div class="bg-white/90 p-3.5 rounded-xl border border-slate-200/80 ethiopic">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 block mb-1">🇪🇹 የአማርኛ ማብራሪያ (Amharic Explanation):</span>
+              <p id="explanationAmText" class="text-slate-800"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Buttons: Back, Skip / Jump Next, Submit -->
+        <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <button id="prevBtn" type="button" onclick="goPrev()" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:cursor-not-allowed text-slate-800 font-bold text-sm transition flex items-center gap-2">
+            <span>← Back</span>
+          </button>
+
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <button id="skipNextBtn" type="button" onclick="goNextOrSkip()" class="px-5 py-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-sm border border-amber-300 transition flex items-center gap-2">
+              <span id="skipNextLabel">Skip / Jump Next →</span>
+            </button>
+
+            <button id="submitQuizBtn" type="button" onclick="submitQuiz()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-sm shadow-md shadow-emerald-200 transition flex items-center gap-2">
+              <span>✅ Submit Quiz</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: FINAL RESULTS & EMAIL SUBMISSION -->
+    <section id="resultScreen" class="hidden max-w-4xl mx-auto space-y-6 animate-fade-slide">
+      <div class="bg-white rounded-3xl shadow-xl border border-indigo-100 overflow-hidden">
+        <div class="bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-700 p-6 sm:p-8 text-white text-center">
+          <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-white/20 text-3xl mb-3">🏆</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold">Assessment Completed!</h2>
+          <p class="text-emerald-100 text-sm mt-1">Your results have been auto-graded and saved to the Teacher Dashboard.</p>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          <!-- Student Info & Score Summary Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 text-center">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="text-xs text-slate-500 font-semibold uppercase">Student</div>
+              <div id="resStudentName" class="text-sm font-extrabold text-slate-900 mt-1 truncate">---</div>
+              <div id="resStudentId" class="text-xs text-indigo-600 font-bold mt-0.5">---</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+              <div class="text-xs text-emerald-700 font-semibold uppercase">Total Score</div>
+              <div id="resScoreFraction" class="text-2xl font-extrabold text-emerald-800 mt-1">0 / 180</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200">
+              <div class="text-xs text-indigo-700 font-semibold uppercase">Percentage</div>
+              <div id="resPercentage" class="text-2xl font-extrabold text-indigo-800 mt-1">0%</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+              <div class="text-xs text-amber-700 font-semibold uppercase">Grade / Status</div>
+              <div id="resGradeBadge" class="text-lg font-extrabold text-amber-900 mt-1">---</div>
+            </div>
+          </div>
+
+          <!-- Topic-by-Topic Breakdown -->
+          <div>
+            <h3 class="text-sm font-extrabold text-slate-800 uppercase tracking-wider mb-3">Performance by Grammar Topic</h3>
+            <div id="topicBreakdownGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Email Submission & Actions -->
+          <div class="bg-indigo-50/80 border border-indigo-200 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <h4 class="text-sm font-extrabold text-indigo-950">Send Official Score Report to Teacher</h4>
+              <p class="text-xs text-indigo-800 mt-0.5">Recipient: <strong class="underline">mesayferedegn2@gmail.com</strong></p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
+              <button type="button" onclick="sendScoreViaEmail()" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+                <span>✉️ Send Score via Email</span>
+              </button>
+              <button type="button" onclick="copyReportToClipboard()" class="w-full sm:w-auto px-4 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-bold text-xs transition">
+                📋 Copy Report
+              </button>
+            </div>
+          </div>
+
+          <!-- Bottom Navigation -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <button type="button" onclick="reviewAnswers()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition">
+              🔍 Review All Questions
+            </button>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="openTeacherDashboard()" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition">
+                📊 Open Teacher Dashboard
+              </button>
+              <button type="button" onclick="resetToStart()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs transition">
+                🔄 New Examinee
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL 1: QUESTION JUMPER -->
+  <div id="jumperModal" class="hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900">Jump to Any Question</h3>
+          <p class="text-xs text-slate-500">Green = Correct • Red = Incorrect • Gray = Unanswered</p>
+        </div>
+        <button type="button" onclick="closeJumperModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">✕</button>
+      </div>
+      <div id="jumperGridContainer" class="p-6 overflow-y-auto space-y-5">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: TEACHER RESULTS DASHBOARD -->
+  <div id="teacherModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold flex items-center gap-2">
+            <span>📊 Teacher Summary Dashboard</span>
+          </h3>
+          <p class="text-xs text-slate-300">YT Tutorial Center for Kids (0938017837) • Recorded Student Submissions</p>
+        </div>
+        <button type="button" onclick="closeTeacherDashboard()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 font-bold text-white">✕</button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-4 flex-1">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs text-slate-600 font-semibold">
+            Total Recorded Submissions: <span id="teacherTotalRecords" class="text-indigo-700 font-extrabold">0</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="exportDashboardCSV()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+              ⬇️ Export CSV
+            </button>
+            <button type="button" onclick="clearTeacherRecords()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition">
+              🗑️ Clear Records
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 uppercase font-bold border-b border-slate-200">
+                <th class="py-3 px-4">#</th>
+                <th class="py-3 px-4">Student Name</th>
+                <th class="py-3 px-4">ID Number</th>
+                <th class="py-3 px-4">Scope</th>
+                <th class="py-3 px-4">Score</th>
+                <th class="py-3 px-4">%</th>
+                <th class="py-3 px-4">Date &amp; Time</th>
+                <th class="py-3 px-4">Action</th>
+              </tr>
+            </thead>
+            <tbody id="teacherTableBody" class="divide-y divide-slate-100">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
+    YT Tutorial Center for Kids • Contact: <strong class="text-slate-700">0938017837</strong> • English for Ethiopia Grade 3 Interactive Assessment
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE QUESTION BANK (ALL 12 TOPICS, 15 ITEMS EACH = 180 ITEMS)
+    //    With Detailed Bilingual Explanations (English & Amharic)
+    // =========================================================================
+    const TOPICS_RAW = [
+      {
+        id: 0,
+        title: "Topic 1 (Unit 1): Asking for & Giving Permission (May, Can, Could)",
+        ruleEn: "We use 'May', 'Can', and 'Could' before a subject to politely ask for permission. 'Could' is the most formal and polite form. To grant permission we say 'Yes, you may/can', and to refuse we say 'No, you may not/cannot'.",
+        ruleAm: "ፈቃድ ለመጠየቅ 'May'፣ 'Can' እና 'Could' የሚሉትን ቃላት ከባለቤቱ በፊት እንጠቀማለን። 'Could' በጣም ትህትና የተሞላበት መጠየቂያ ነው። ፈቃድ ለመስጠት 'Yes, you may' ለመከልከል ደግሞ 'No, you may not' እንላለን።",
+        items: [
+          {
+            q: "_______ I go out of the classroom, please?",
+            opts: ["Am", "Were", "Does", "May"],
+            ans: 3,
+            en: "'May' is the standard polite modal verb used to ask a teacher for permission to leave the classroom.",
+            am: "ከመማሪያ ክፍል ለመውጣት መምህርን በትህትና ፈቃድ ለመጠየቅ 'May' የሚለውን ቃል እንጠቀማለን።"
+          },
+          {
+            q: "Student: May I use your ruler? Teacher: Yes, you _______.",
+            opts: ["can't", "does", "are", "may"],
+            ans: 3,
+            en: "When a question starts with 'May I...', we grant permission using 'Yes, you may.'",
+            am: "ጥያቄው በ 'May I...' ሲጀምር ፈቃድ ለመስጠት 'Yes, you may.' ብለን እንመልሳለን።"
+          },
+          {
+            q: "_______ I borrow your eraser for a minute, please?",
+            opts: ["Have", "Am", "Can", "Are"],
+            ans: 2,
+            en: "'Can I...' is used to ask a classmate or friend for permission to borrow an item.",
+            am: "ከጓደኛችን እቃ ለመዋስ ፈቃድ ስንጠይቅ 'Can I...' የሚለውን አገላለጽ እንጠቀማለን።"
+          },
+          {
+            q: "Which modal verb is the most formal and polite when asking for permission?",
+            opts: ["Could", "Am", "Have", "Do"],
+            ans: 0,
+            en: "'Could' is more formal and polite than 'can' when requesting permission.",
+            am: "ፈቃድ ለመጠየቅ ከ 'can' ይልቅ በጣም ትህትና የተሞላበት እና መደበኛ የሆነው ቃል 'Could' ነው።"
+          },
+          {
+            q: "May I go to the cinema with you? No, you _______.",
+            opts: ["can", "are", "may", "may not"],
+            ans: 3,
+            en: "To refuse permission asked with 'May I...', we use 'No, you may not.'",
+            am: "በ 'May I...' የተጠየቀን ፈቃድ ለመከልከል 'No, you may not.' እንላለን።"
+          },
+          {
+            q: "_______ we go home now, teacher?",
+            opts: ["Is", "Can", "Does", "Has"],
+            ans: 1,
+            en: "'Can we...' properly asks permission for a group ('we') to do something.",
+            am: "ለብዙ ሰዎች ('we') ፈቃድ ለመጠየቅ 'Can we...' የሚለውን እንጠቀማለን።"
+          },
+          {
+            q: "_______ I ask a polite question about the homework, sir?",
+            opts: ["Were", "Has", "Am", "Could"],
+            ans: 3,
+            en: "'Could I...' is the best polite form to ask a teacher a question.",
+            am: "መምህርን በትህትና ጥያቄ ለመጠየቅ 'Could I...' ትክክለኛው አገላለጽ ነው።"
+          },
+          {
+            q: "Student: May I drink water? Teacher: Yes, _______.",
+            opts: ["you are", "you may", "I am", "you do"],
+            ans: 1,
+            en: "The teacher replies directly to the student using 'Yes, you may.'",
+            am: "መምህሩ ለተማሪው ፈቃድ ሲሰጥ 'Yes, you may.' ብሎ ይመልሳል።"
+          },
+          {
+            q: "_______ I use Neamin's phone to call my mother?",
+            opts: ["Has", "May", "Does", "Am"],
+            ans: 1,
+            en: "'May I...' asks permission politely to use someone's phone.",
+            am: "የሰው ስልክ ለመጠቀም በትህትና ፈቃድ ለመጠየቅ 'May I...' እንጠቀማለን።"
+          },
+          {
+            q: "Which sentence politely asks for permission to enter the staff room?",
+            opts: ["Where is the staff room?", "Could I enter the staff room, please?", "Enter the staff room now.", "I am entering the staff room."],
+            ans: 1,
+            en: "'Could I enter the staff room, please?' uses 'Could' and 'please' to ask politely.",
+            am: "'Could I enter the staff room, please?' የሚለው ዓረፍተ ነገር በትህትና ፈቃድ ይጠይቃል።"
+          },
+          {
+            q: "May I open the window? No, _______.",
+            opts: ["he does", "I may", "you are", "you may not"],
+            ans: 3,
+            en: "The negative short answer for 'May I...' is 'No, you may not.'",
+            am: "ለ 'May I...' አሉታዊ (የመከልከያ) መልስ 'No, you may not.' ነው።"
+          },
+          {
+            q: "'May' and 'may not' are used with _______.",
+            opts: ["all singular and plural subjects", "only 'I' and 'we'", "only plural subjects", "only singular subjects"],
+            ans: 0,
+            en: "Modal verbs like 'may' and 'may not' never change form; they work with all singular and plural subjects.",
+            am: "'May' እና 'may not' ለነጠላም ሆነ ለብዙ ቁጥር ባለቤቶች (subjects) ሳይቀየሩ ያገለግላሉ።"
+          },
+          {
+            q: "_______ I take this compass to draw a circle?",
+            opts: ["Can", "Are", "Is", "Does"],
+            ans: 0,
+            en: "'Can I take...' asks permission to use a classroom tool.",
+            am: "ኮምፓሱን ለመውሰድ ፈቃድ ለመጠየቅ 'Can I take...' እንጠቀማለን።"
+          },
+          {
+            q: "Bekele: _______ I close the door, sir? Teacher: Yes, you may.",
+            opts: ["Was", "Have", "May", "Are"],
+            ans: 2,
+            en: "Because the teacher answered 'Yes, you may', the question started with 'May I...'",
+            am: "መምህሩ 'Yes, you may' ብሎ ስለመለሰ ጥያቄው በ 'May I...' መጀመር አለበት።"
+          },
+          {
+            q: "Which sentence is used to grant permission?",
+            opts: ["May I speak in French?", "Yes, you may.", "Could I sit here?", "No, you may not."],
+            ans: 1,
+            en: "'Yes, you may.' gives permission, whereas 'No, you may not.' refuses it.",
+            am: "'Yes, you may.' ፈቃድ ለመስጠት የሚያገለግል አገላለጽ ነው።"
+          }
+        ]
+      },
+      {
+        id: 1,
+        title: "Topic 2 (Unit 1): Capitalization & End Punctuation",
+        ruleEn: "We use capital letters at the beginning of a sentence, for the pronoun 'I', and for proper nouns (names of people, rivers, countries, cities, days, and months). Statements end with a full stop (.), and questions end with a question mark (?).",
+        ruleAm: "የዓረፍተ ነገር መጀመሪያ ፊደል፣ 'I' (እኔ) የሚለው ተውላጠ ስም፣ እንዲሁም የተጸውኦ ስሞች (የሰው፣ የወንዝ፣ የሀገር፣ የከተማ፣ የቀናት እና የወራት ስሞች) በካፒታል ፊደል ይጀምራሉ። ሀተታዊ ዓረፍተ ነገር በአራት ነጥብ (.) ጥያቄ ደግሞ በጥያቄ ምልክት (?) ያልቃል።",
+        items: [
+          {
+            q: "Which sentence uses capital letters correctly?",
+            opts: ["river Abay originates from ethiopia.", "River Abay originates from Ethiopia.", "river abay originates from Ethiopia.", "River abay originates from ethiopia."],
+            ans: 1,
+            en: "'River' starts the sentence, and 'Abay' and 'Ethiopia' are proper nouns, so all three must be capitalized.",
+            am: "'River' የዓረፍተ ነገር መጀመሪያ ስለሆነ፣ 'Abay' እና 'Ethiopia' ደግሞ የተጸውኦ ስሞች ስለሆኑ በካፒታል ፊደል ይጻፋሉ።"
+          },
+          {
+            q: "We always write the pronoun _______ with a capital letter.",
+            opts: ["me", "he", "I", "we"],
+            ans: 2,
+            en: "The first-person singular pronoun 'I' is always capitalized anywhere in a sentence.",
+            am: "'I' (እኔ) የሚለው ተውላጠ ስም በዓረፍተ ነገር ውስጥ የትም ቦታ ቢገባ ሁልጊዜ በካፒታል ፊደል ይጻፋል።"
+          },
+          {
+            q: "Which punctuation mark goes at the end of 'What is your name___'",
+            opts: [",", "?", "!", "."],
+            ans: 1,
+            en: "'What is your name?' is a question, so it must end with a question mark (?).",
+            am: "'What is your name?' ጥያቄ ስለሆነ በጥያቄ ምልክት (?) መጨረስ አለበት።"
+          },
+          {
+            q: "Choose the correctly capitalized sentence.",
+            opts: ["dechassa and Demitu have moved to nejo.", "Dechassa and demitu have moved to Nejo.", "Dechassa and Demitu have moved to Nejo.", "dechassa and demitu have moved to nejo."],
+            ans: 2,
+            en: "'Dechassa' and 'Demitu' are names of people, and 'Nejo' is the name of a town; all require capital letters.",
+            am: "'Dechassa' እና 'Demitu' የሰው ስሞች፣ 'Nejo' ደግሞ የከተማ ስም ስለሆኑ በካፒታል ፊደል ይጀምራሉ።"
+          },
+          {
+            q: "Which punctuation mark belongs at the end of 'We ate a nice breakfast___'",
+            opts: [",", "?", ".", ":"],
+            ans: 2,
+            en: "This is a statement telling information, so it ends with a full stop/period (.).",
+            am: "ይህ ዓረፍተ ነገር መረጃ የሚሰጥ ሀተታዊ ዓረፍተ ነገር ስለሆነ በነጥብ (.) ያልቃል።"
+          },
+          {
+            q: "Choose the sentence with the correct capital letters.",
+            opts: ["My brother lives in new York.", "My brother lives in New York.", "my brother lives in new york.", "my brother lives in New york."],
+            ans: 1,
+            en: "'My' begins the sentence, and both words of the city name 'New York' must be capitalized.",
+            am: "'My' የዓረፍተ ነገር መጀመሪያ ሲሆን 'New York' ደግሞ የከተማ ስም ስለሆነ ሁለቱም ቃላት በካፒታል ይጀምራሉ።"
+          },
+          {
+            q: "Which punctuation mark is needed at the end of 'Will you go to school tomorrow___'",
+            opts: [".", ",", "!", "?"],
+            ans: 3,
+            en: "Questions starting with 'Will you...' require a question mark (?) at the end.",
+            am: "በ 'Will you...' የሚጀምሩ ጥያቄዎች መጨረሻ ላይ የጥያቄ ምልክት (?) ያስፈልጋቸዋል።"
+          },
+          {
+            q: "Identify the sentence with proper capitalization.",
+            opts: ["Mohammed wants to be a doctor.", "mohammed wants to be a doctor.", "mohammed wants to be a Doctor.", "Mohammed wants to be a Doctor."],
+            ans: 0,
+            en: "'Mohammed' is a person's name (capitalized), while 'doctor' is a common noun (lowercase).",
+            am: "'Mohammed' የተጸውኦ ስም ስለሆነ በካፒታል ሲጻፍ 'doctor' ግን የወል ስም ስለሆነ በትንሽ ፊደል ይጻፋል።"
+          },
+          {
+            q: "Which word in 'today is monday' must be capitalized?",
+            opts: ["is", "Today and Monday", "none", "only today"],
+            ans: 1,
+            en: "'Today' starts the sentence, and 'Monday' is a day of the week, so both must be capitalized.",
+            am: "'Today' የዓረፍተ ነገር መጀመሪያ ስለሆነ እና 'Monday' የሳምንቱ ቀን ስም ስለሆነ ሁለቱም በካፒታል ይጻፋሉ።"
+          },
+          {
+            q: "Put the correct mark at the end: 'Tell your father to buy you a textbook___'",
+            opts: [".", "?", ",", ";"],
+            ans: 0,
+            en: "An imperative/command sentence ends with a full stop (.).",
+            am: "ትዕዛዛዊ ዓረፍተ ነገር መጨረሻ ላይ ነጥብ (.) ይደረጋል።"
+          },
+          {
+            q: "Which sentence is punctuated and capitalized correctly?",
+            opts: ["Do you know where Bontu lives?", "do you know where bontu lives.", "Do you know where bontu lives?", "do you know where Bontu lives?"],
+            ans: 0,
+            en: "'Do' starts the question, 'Bontu' is a proper name, and it ends with a question mark (?).",
+            am: "'Do' የጥያቄው መጀመሪያ ሲሆን 'Bontu' የሰው ስም ነው፤ መጨረሻውም የጥያቄ ምልክት (?) አለው።"
+          },
+          {
+            q: "We use a capital letter to start _______.",
+            opts: ["every common noun", "every verb in a sentence", "the middle of a word", "the first word of a proper noun"],
+            ans: 3,
+            en: "Proper nouns (specific names of people, places, days, months) always begin with a capital letter.",
+            am: "የተጸውኦ ስሞች (የተለዩ የሰው፣ የቦታ፣ የቀንና የወር ስሞች) ሁልጊዜ በካፒታል ፊደል ይጀምራሉ።"
+          },
+          {
+            q: "Choose the correct punctuation at the end: 'Can I use your pen___'",
+            opts: [",", ".", "?", "!"],
+            ans: 2,
+            en: "Asking for permission ('Can I...') is a question, so it takes a question mark (?).",
+            am: "ፈቃድ መጠየቅ ('Can I...') ጥያቄ ስለሆነ የጥያቄ ምልክት (?) ይወስዳል።"
+          },
+          {
+            q: "Which proper noun is written correctly?",
+            opts: ["addis ababa", "ethiopia", "japan", "Sahara"],
+            ans: 3,
+            en: "'Sahara' is the proper name of a desert and is properly capitalized.",
+            am: "'Sahara' የበረሃ የተጸውኦ ስም ስለሆነ በካፒታል ፊደል በትክክል ተጽፏል።"
+          },
+          {
+            q: "Choose the correct end mark: 'I respect all my classmates___'",
+            opts: ["?", ",", "!", "."],
+            ans: 3,
+            en: "A declarative sentence ends with a full stop (.).",
+            am: "መደበኛ ሀተታዊ ዓረፍተ ነገር በነጥብ (.) ይጠናቀቃል።"
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: "Topic 3 (Unit 2): Time Conjunctions (before, after, then)",
+        ruleEn: "Time conjunctions show the order of events in time. 'Before' means earlier than a time/event; 'After' means later than a time/event; 'Then' shows the next step in a sequence.",
+        ruleAm: "የጊዜ አያያዥ ቃላት የድርጊቶችን ቅደም ተከተል ያሳያሉ። 'Before' (በፊት) አንድ ድርጊት ከመሆኑ አስቀድሞ፣ 'After' (በኋላ) አንድ ድርጊት ከተፈጸመ በኋላ፣ 'Then' (ከዚያም) ደግሞ ቀጣዩን ድርጊት ያሳያሉ።",
+        items: [
+          {
+            q: "September comes _______ October.",
+            opts: ["after", "before", "then", "yesterday"],
+            ans: 1,
+            en: "In the calendar, September is the 9th month and comes earlier than (before) October.",
+            am: "በቀን መቁጠሪያ መሰረት መስከረም (September) ከጥቅምት (October) በፊት ይመጣል።"
+          },
+          {
+            q: "January comes _______ December.",
+            opts: ["before", "first", "after", "next"],
+            ans: 2,
+            en: "January follows December in the calendar, so it comes 'after' December.",
+            am: "ጥር (January) ከታህሳስ (December) ቀጥሎ ስለሚመጣ 'after' (በኋላ) እንጠቀማለን።"
+          },
+          {
+            q: "_______ you go to class, you should eat your breakfast.",
+            opts: ["Ago", "Before", "Then", "After"],
+            ans: 1,
+            en: "You eat breakfast first, earlier than going to class, so 'Before' is correct.",
+            am: "ወደ ክፍል ከመሄድህ በፊት ቁርስህን መብላት ስላለብህ 'Before' ትክክል ነው።"
+          },
+          {
+            q: "_______ a fifteen-minute break, we went back to our classes.",
+            opts: ["When", "Then", "Before", "After"],
+            ans: 3,
+            en: "Students return to class once the break is finished ('After' a break).",
+            am: "የ15 ደቂቃ እረፍት ካለቀ በኋላ ወደ ክፍል ስለተመለስን 'After' እንጠቀማለን።"
+          },
+          {
+            q: "Monday comes _______ Tuesday.",
+            opts: ["then", "after", "before", "between"],
+            ans: 2,
+            en: "Monday is the day immediately preceding ('before') Tuesday.",
+            am: "ሰኞ (Monday) ከማክሰኞ (Tuesday) በፊት የሚመጣ ቀን ነው።"
+          },
+          {
+            q: "Friday comes _______ Thursday.",
+            opts: ["early", "before", "after", "first"],
+            ans: 2,
+            en: "Friday follows Thursday, meaning Friday comes 'after' Thursday.",
+            am: "አርብ (Friday) ከሐሙስ (Thursday) በኋላ ይመጣል።"
+          },
+          {
+            q: "_______ you go out for class, you should put your books in your bag.",
+            opts: ["After", "Yesterday", "Before", "Then"],
+            ans: 2,
+            en: "Packing your bag happens first, 'Before' you leave for class.",
+            am: "ለትምህርት ከመውጣትህ በፊት መጽሐፍትህን ቦርሳ ውስጥ ማስገባት ስላለብህ 'Before' ይገባል።"
+          },
+          {
+            q: "Number 9 comes _______ number 8.",
+            opts: ["first", "before", "after", "then"],
+            ans: 2,
+            en: "When counting (7, 8, 9), 9 follows ('after') 8.",
+            am: "ስንቆጥር ቁጥር 9 ከቁጥር 8 በኋላ ('after') ይመጣል።"
+          },
+          {
+            q: "Number 3 comes _______ number 4.",
+            opts: ["later", "after", "last", "before"],
+            ans: 3,
+            en: "When counting (1, 2, 3, 4), 3 comes earlier than ('before') 4.",
+            am: "ስንቆጥር ቁጥር 3 ከቁጥር 4 በፊት ('before') ይመጣል።"
+          },
+          {
+            q: "Sunday comes _______ Saturday.",
+            opts: ["after", "first", "early", "before"],
+            ans: 0,
+            en: "Sunday is the day immediately following ('after') Saturday.",
+            am: "እሁድ (Sunday) ከቅዳሜ (Saturday) በኋላ ('after') የሚመጣ ቀን ነው።"
+          },
+          {
+            q: "First we roast the coffee beans, and _______ we grind them.",
+            opts: ["ago", "then", "before", "after"],
+            ans: 1,
+            en: "'Then' connects the first step (roasting) to the next step (grinding).",
+            am: "መጀመሪያ ቡናውን እንቆላለን 'ከዚያም' ('then') እንወቅጠዋለን።"
+          },
+          {
+            q: "_______ March, we will have April.",
+            opts: ["Before", "Ago", "After", "First"],
+            ans: 2,
+            en: "April comes right following ('After') March.",
+            am: "ሚያዝያ (April) የሚመጣው ከመጋቢት (March) በኋላ ('After') ነው።"
+          },
+          {
+            q: "We wash our hands _______ we eat our lunch.",
+            opts: ["later", "ago", "before", "after"],
+            ans: 2,
+            en: "For hygiene, washing hands happens earlier than ('before') eating lunch.",
+            am: "ምሳ ከመብላታችን በፊት ('before') እጃችንን እንታጠባለን።"
+          },
+          {
+            q: "August comes _______ July in the calendar.",
+            opts: ["after", "before", "first", "early"],
+            ans: 0,
+            en: "August is the month directly following ('after') July.",
+            am: "ነሐሴ (August) ከሐምሌ (July) በኋላ ('after') ይመጣል።"
+          },
+          {
+            q: "Time conjunctions like 'before' and 'after' show _______.",
+            opts: ["when an action takes place", "the color of an object", "the number of people", "the size of a noun"],
+            ans: 0,
+            en: "Time conjunctions indicate the timing and sequence of when actions occur.",
+            am: "እንደ 'before' እና 'after' ያሉ የጊዜ አያያዦች አንድ ድርጊት መቼ እንደተፈጸመ ያሳያሉ።"
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: "Topic 4 (Unit 3): Expressing Possession (has, have, do/does not have)",
+        ruleEn: "We use 'has' (and negative 'does not have') for singular subjects (he, she, it, Mesfin). We use 'have' (and negative 'do not have') for plural subjects (we, they, students) and for 'I' and 'you'.",
+        ruleAm: "ባለቤትነትን (መያዝን/መኖርን) ለመግለጽ ለነጠላ ባለቤት (he, she, it, Mesfin) 'has' (ለአሉታ 'does not have') እንጠቀማለን። ለብዙ ቁጥር ባለቤት (we, they, students) እንዲሁም ለ 'I' እና 'you' ደግሞ 'have' (ለአሉታ 'do not have') እንጠቀማለን።",
+        items: [
+          {
+            q: "Mesfin _______ an exercise book.",
+            opts: ["are", "have", "has", "do not have"],
+            ans: 2,
+            en: "'Mesfin' is a singular third-person subject (he), so we use 'has'.",
+            am: "'Mesfin' ነጠላ ሰው ስለሆነ ባለቤትነትን ለመግለጽ 'has' እንጠቀማለን።"
+          },
+          {
+            q: "Grade three students _______ a good teacher.",
+            opts: ["does not have", "is", "has", "have"],
+            ans: 3,
+            en: "'Grade three students' is a plural subject (they), so we use 'have'.",
+            am: "'Grade three students' ብዙ ቁጥር ስለሆነ 'have' የሚለውን ግስ ይወስዳል።"
+          },
+          {
+            q: "She _______ a new laptop.",
+            opts: ["has", "have", "do not have", "are"],
+            ans: 0,
+            en: "With the singular pronoun 'She', we use 'has'.",
+            am: "ከ 'She' (እሷ) ጋር ሁልጊዜ 'has' እንጠቀማለን።"
+          },
+          {
+            q: "Hagos _______ a jacket.",
+            opts: ["has not", "have", "does not have", "do not have"],
+            ans: 2,
+            en: "To express negative possession for a singular subject ('Hagos'), we use 'does not have'.",
+            am: "ለነጠላ ባለቤት ('Hagos') የሌለውን ነገር ለመግለጽ 'does not have' እንጠቀማለን።"
+          },
+          {
+            q: "I _______ two oxen and three chickens.",
+            opts: ["does not have", "is", "has", "have"],
+            ans: 3,
+            en: "The pronoun 'I' always takes 'have' to show possession.",
+            am: "ከ 'I' (እኔ) ጋር ሁልጊዜ 'have' እንጠቀማለን።"
+          },
+          {
+            q: "My sisters _______ a clean school uniform.",
+            opts: ["was", "does not have", "have", "has"],
+            ans: 2,
+            en: "'My sisters' is plural, so it takes 'have'.",
+            am: "'My sisters' (እህቶቼ) ብዙ ቁጥር ስለሆነ 'have' እንጠቀማለን።"
+          },
+          {
+            q: "They _______ a football for the match today.",
+            opts: ["do not have", "does not have", "is", "has"],
+            ans: 0,
+            en: "For the plural pronoun 'They', negative possession is expressed with 'do not have'.",
+            am: "ለብዙ ቁጥር ተውላጠ ስም ('They') የሌላቸውን ነገር ለመግለጽ 'do not have' እንጠቀማለን።"
+          },
+          {
+            q: "Martha _______ a red pen in her bag.",
+            opts: ["have", "do not have", "has", "are"],
+            ans: 2,
+            en: "'Martha' is a singular subject (she), so 'has' is correct.",
+            am: "'Martha' ነጠላ ስም ስለሆነች 'has' ትክክለኛው መልስ ነው።"
+          },
+          {
+            q: "We use _______ with singular subjects to show possession.",
+            opts: ["do not have", "has", "have", "are"],
+            ans: 1,
+            en: "Singular third-person subjects (he, she, it) take 'has'.",
+            am: "ነጠላ ባለቤቶች (he, she, it) ባለቤትነትን ለማሳየት 'has' ይወስዳሉ።"
+          },
+          {
+            q: "The footballers _______ their own ball.",
+            opts: ["does not have", "has", "have", "was"],
+            ans: 2,
+            en: "'The footballers' is plural, so 'have' is required.",
+            am: "'The footballers' (እግር ኳስ ተጫዋቾቹ) ብዙ ቁጥር ስለሆነ 'have' እንጠቀማለን።"
+          },
+          {
+            q: "Bontu _______ a blue uniform.",
+            opts: ["were", "have", "has", "do not have"],
+            ans: 2,
+            en: "'Bontu' is one person (singular), so we use 'has'.",
+            am: "'Bontu' ነጠላ ሰው ስለሆነች 'has' እንጠቀማለን።"
+          },
+          {
+            q: "Meskerem and Rehima _______ a training session today.",
+            opts: ["has", "does not have", "is", "have"],
+            ans: 3,
+            en: "'Meskerem and Rehima' are two people (plural subject), so we use 'have'.",
+            am: "'Meskerem and Rehima' ሁለት ሰዎች (ብዙ ቁጥር) ስለሆኑ 'have' እንጠቀማለን።"
+          },
+          {
+            q: "I _______ a bicycle, so I walk to school.",
+            opts: ["has", "do not have", "does not have", "am"],
+            ans: 1,
+            en: "With 'I', the negative form of possession is 'do not have'.",
+            am: "ከ 'I' (እኔ) ጋር አሉታዊ ባለቤትነትን ለመግለጽ 'do not have' እንጠቀማለን።"
+          },
+          {
+            q: "The nurse _______ a white gown.",
+            opts: ["are", "has", "do not have", "have"],
+            ans: 1,
+            en: "'The nurse' is singular, so 'has' is correct.",
+            am: "'The nurse' (ነርሷ) ነጠላ ስለሆነች 'has' ትክክል ነው።"
+          },
+          {
+            q: "A bird _______ two wings.",
+            opts: ["do not have", "has", "are", "have"],
+            ans: 1,
+            en: "'A bird' is singular (it), so we use 'has'.",
+            am: "'A bird' (አንድ ወፍ) ነጠላ ስለሆነ 'has' እንጠቀማለን።"
+          }
+        ]
+      },
+      {
+        id: 4,
+        title: "Topic 5 (Unit 3): Articles (a, an, the, and Zero Article)",
+        ruleEn: "Use 'a' before singular countable nouns starting with a consonant sound (a pilot, a university). Use 'an' before vowel sounds (an engineer, an ox). Use 'the' for specific or unique nouns (the sun). Use zero article (x) before proper names of people/countries, uncountable nouns, and general plurals.",
+        ruleAm: "በተነባቢ ድምጽ ለሚጀምሩ ነጠላ ስሞች 'a' (ለምሳሌ a pilot, a university)፣ በአናባቢ ድምጽ ለሚጀምሩ ደግሞ 'an' (ለምሳሌ an engineer, an ox) እንጠቀማለን። ለተለዩ ወይም ብቸኛ ነገሮች (the sun) 'the' እንጠቀማለን። ለሰዎች እና ለሀገራት ስም እንዲሁም ለማይቆጠሩ ስሞች ምንም አርቲክል (x) አንጠቀምም።",
+        items: [
+          {
+            q: "My father is _______ engineer.",
+            opts: ["a", "x (no article)", "the", "an"],
+            ans: 3,
+            en: "'Engineer' begins with a vowel sound (/e/), so we use the indefinite article 'an'.",
+            am: "'Engineer' የሚለው ቃል በአናባቢ ድምጽ ስለሚጀምር 'an' እንጠቀማለን።"
+          },
+          {
+            q: "Chaltu is _______ nice sister.",
+            opts: ["a", "an", "the", "x (no article)"],
+            ans: 0,
+            en: "'Nice' begins with a consonant sound (/n/), so we use 'a'.",
+            am: "'Nice' በተነባቢ ድምጽ ስለሚጀምር 'a' የሚለውን አርቲክል እንጠቀማለን።"
+          },
+          {
+            q: "I want to meet you at _______ restaurant where we had lunch yesterday.",
+            opts: ["an", "a", "the", "x (no article)"],
+            ans: 2,
+            en: "We use 'the' because it refers to a specific restaurant ('where we had lunch yesterday').",
+            am: "ትናንት ምሳ የበላንበትን የተለየ ሬስቶራንት ስለሚያመለክት 'the' እንጠቀማለን።"
+          },
+          {
+            q: "Do you believe that _______ love is good?",
+            opts: ["x (no article)", "a", "the", "an"],
+            ans: 0,
+            en: "'Love' is an abstract uncountable noun used in a general sense, so we use zero article (x).",
+            am: "'Love' (ፍቅር) የማይቆጠር አጠቃላይ ሀሳብ ስለሆነ ምንም አርቲክል (x) አይወስድም።"
+          },
+          {
+            q: "She is carrying _______ umbrella because it is raining.",
+            opts: ["x (no article)", "the", "an", "a"],
+            ans: 2,
+            en: "'Umbrella' begins with a vowel sound (/ʌ/), so we use 'an'.",
+            am: "'Umbrella' በአናባቢ ድምጽ ስለሚጀምር 'an' እንጠቀማለን።"
+          },
+          {
+            q: "My older brother studies at _______ university in Addis Ababa.",
+            opts: ["an", "the", "a", "x (no article)"],
+            ans: 2,
+            en: "'University' starts with a 'yu' (/j/) consonant sound, so we use 'a' ('a university').",
+            am: "'University' ሲነበብ በ 'ዩ' (/j/) ተነባቢ ድምጽ ስለሚጀምር 'a' እንጠቀማለን።"
+          },
+          {
+            q: "The farmer has _______ ox in the field.",
+            opts: ["an", "the", "a", "x (no article)"],
+            ans: 0,
+            en: "'Ox' starts with a vowel sound (/ɒ/), so it takes 'an'.",
+            am: "'Ox' (በሬ) በአናባቢ ድምጽ ስለሚጀምር 'an' ይወስዳል።"
+          },
+          {
+            q: "We do not use any article before names of _______.",
+            opts: ["people, towns, and cities", "specific restaurants", "singular jobs", "single countable objects"],
+            ans: 0,
+            en: "Proper nouns such as names of people, towns, and cities take zero article.",
+            am: "ከሰዎች፣ ከከተሞች እና ከመንደሮች ስም በፊት ምንም አርቲክል አንጠቀምም።"
+          },
+          {
+            q: "_______ sun rises in the east.",
+            opts: ["The", "An", "x (no article)", "A"],
+            ans: 0,
+            en: "There is only one sun in our sky (unique noun), so we always say 'The sun'.",
+            am: "ፀሐይ በዓለም ላይ አንድ ብቻ ስለሆነች ሁልጊዜ 'The sun' እንላለን።"
+          },
+          {
+            q: "There is _______ apple tree in our garden.",
+            opts: ["a", "the", "an", "x (no article)"],
+            ans: 2,
+            en: "'Apple' begins with a vowel sound (/æ/), so we use 'an'.",
+            am: "'Apple' በአናባቢ ድምጽ ስለሚጀምር 'an' እንጠቀማለን።"
+          },
+          {
+            q: "I bought _______ pair of jeans yesterday.",
+            opts: ["a", "the", "an", "x (no article)"],
+            ans: 0,
+            en: "'Pair' starts with a consonant sound (/p/), so we say 'a pair of jeans'.",
+            am: "'Pair' በተነባቢ ድምጽ ስለሚጀምር 'a' እንጠቀማለን።"
+          },
+          {
+            q: "_______ Ethiopia is a beautiful country in East Africa.",
+            opts: ["The", "A", "An", "x (no article)"],
+            ans: 3,
+            en: "Country names like 'Ethiopia' do not take an article (zero article).",
+            am: "እንደ 'Ethiopia' ያሉ የሀገር ስሞች ከፊታቸው ምንም አርቲክል (x) አይወስዱም።"
+          },
+          {
+            q: "He works as _______ pilot for Ethiopian Airlines.",
+            opts: ["an", "x (no article)", "a", "the"],
+            ans: 2,
+            en: "'Pilot' starts with a consonant sound (/p/), so we use 'a'.",
+            am: "'Pilot' በተነባቢ ድምጽ ስለሚጀምር 'a' እንጠቀማለን።"
+          },
+          {
+            q: "A hospital needs _______ oxygen pump for patients.",
+            opts: ["x (no article)", "the", "a", "an"],
+            ans: 3,
+            en: "'Oxygen' begins with a vowel sound (/ɒ/), so we use 'an'.",
+            am: "'Oxygen' በአናባቢ ድምጽ ስለሚጀምር 'an' እንጠቀማለን።"
+          },
+          {
+            q: "I love reading _______ history books.",
+            opts: ["a", "an", "x (no article)", "the"],
+            ans: 2,
+            en: "Plural nouns ('history books') used in a general sense take zero article (x).",
+            am: "በአጠቃላይ ትርጉም የገቡ የብዙ ቁጥር ስሞች ('history books') አርቲክል (x) አይወስዱም።"
+          }
+        ]
+      },
+      {
+        id: 5,
+        title: "Topic 6 (Unit 4): The Present Continuous Tense",
+        ruleEn: "The Present Continuous Tense describes actions happening right now at the moment of speaking. It is formed with 'am / is / are + verb-ing' (I am + V-ing; He/She/It is + V-ing; We/You/They are + V-ing).",
+        ruleAm: "የአሁን ቀጣይ ጊዜ (Present Continuous Tense) አሁን በመናገር ላይ እያለን እየተፈጸመ ያለን ድርጊት ያሳያል። አመሰራረቱም 'am / is / are + verb-ing' ነው (I am + V-ing፤ He/She/It is + V-ing፤ We/You/They are + V-ing)።",
+        items: [
+          {
+            q: "The students _______ learning English right now.",
+            opts: ["is", "are", "am", "was"],
+            ans: 1,
+            en: "'The students' is plural, so we use 'are' before 'learning'.",
+            am: "'The students' ብዙ ቁጥር ስለሆነ ከ 'learning' በፊት 'are' እንጠቀማለን።"
+          },
+          {
+            q: "My mother _______ cooking food in the kitchen.",
+            opts: ["am", "were", "is", "are"],
+            ans: 2,
+            en: "'My mother' is singular (she), so we use 'is' + cooking.",
+            am: "'My mother' ነጠላ ስለሆነች 'is' የሚለውን ረዳት ግስ እንጠቀማለን።"
+          },
+          {
+            q: "I _______ reading a newspaper at the moment.",
+            opts: ["are", "is", "be", "am"],
+            ans: 3,
+            en: "The pronoun 'I' always pairs with 'am' in the Present Continuous Tense.",
+            am: "ከ 'I' ጋር ሁልጊዜ 'am' እንጠቀማለን።"
+          },
+          {
+            q: "The gardener is _______ seedlings in the garden.",
+            opts: ["planting", "plants", "planted", "plant"],
+            ans: 0,
+            en: "After 'is', the main verb must take '-ing' ('is planting').",
+            am: "ከ 'is' በኋላ የሚመጣው ዋና ግስ '-ing' መጨመር አለበት ('is planting')።"
+          },
+          {
+            q: "My brothers _______ reading newspapers.",
+            opts: ["are", "has", "am", "is"],
+            ans: 0,
+            en: "'My brothers' is plural, so 'are' is the correct helping verb.",
+            am: "'My brothers' (ወንድሞቼ) ብዙ ቁጥር ስለሆነ 'are' እንጠቀማለን።"
+          },
+          {
+            q: "Fatuma is _______ her hair in front of the mirror.",
+            opts: ["combing", "comb", "combed", "combs"],
+            ans: 0,
+            en: "'is combing' shows the action Fatuma is doing right now.",
+            am: "ፋጡማ አሁን እያደረገች ያለውን ድርጊት ለመግለጽ 'is combing' እንጠቀማለን።"
+          },
+          {
+            q: "Tadesse _______ washing his hands with soap.",
+            opts: ["is", "were", "am", "are"],
+            ans: 0,
+            en: "'Tadesse' is a singular subject (he), so we use 'is'.",
+            am: "'Tadesse' ነጠላ ሰው ስለሆነ 'is' እንጠቀማለን።"
+          },
+          {
+            q: "Look! Hagos is _______ a red bicycle.",
+            opts: ["rides", "rode", "ride", "riding"],
+            ans: 3,
+            en: "'Look!' signals an action happening now, requiring 'is + riding'.",
+            am: "'Look!' (ተመልከት!) የሚለው ቃል ድርጊቱ አሁን እየተፈጸመ መሆኑን ስለሚያሳይ 'riding' ይገባል።"
+          },
+          {
+            q: "The Present Continuous Tense is formed with _______.",
+            opts: ["do/does + verb", "has/have + verb", "will + verb", "am/is/are + verb-ing"],
+            ans: 3,
+            en: "The grammatical structure of Present Continuous is 'be verb (am/is/are) + V-ing'.",
+            am: "የ Present Continuous ህግ 'am/is/are + verb-ing' ነው።"
+          },
+          {
+            q: "My sister _______ doing her homework now.",
+            opts: ["have", "is", "am", "are"],
+            ans: 1,
+            en: "'My sister' is singular, so we use 'is'.",
+            am: "'My sister' (እህቴ) ነጠላ ስለሆነች 'is' እንጠቀማለን።"
+          },
+          {
+            q: "We _______ cleaning our school compound today.",
+            opts: ["am", "is", "was", "are"],
+            ans: 3,
+            en: "The plural subject 'We' takes 'are'.",
+            am: "ከ 'We' (እኛ) ጋር 'are' እንጠቀማለን።"
+          },
+          {
+            q: "Martha is _______ English to Grade 3 students.",
+            opts: ["teaching", "teach", "teaches", "taught"],
+            ans: 0,
+            en: "Following 'is', the verb takes '-ing' ('is teaching').",
+            am: "ከ 'is' ቀጥሎ ግሱ '-ing' ይወስዳል ('is teaching')።"
+          },
+          {
+            q: "Chaltu _______ playing tennis with her friend.",
+            opts: ["were", "is", "are", "am"],
+            ans: 1,
+            en: "'Chaltu' is singular (she), so 'is' is correct.",
+            am: "'Chaltu' ነጠላ ስለሆነች 'is' ትክክለኛው መልስ ነው።"
+          },
+          {
+            q: "The Present Continuous Tense shows an action happening _______.",
+            opts: ["last week", "next year", "at the time of speaking", "yesterday"],
+            ans: 2,
+            en: "It describes an ongoing action taking place right at the moment of speaking.",
+            am: "ይህ ጊዜ ድርጊቱ ልክ በመናገር ላይ እያለን እየተፈጸመ መሆኑን ያሳያል።"
+          },
+          {
+            q: "They are _______ football on the playground.",
+            opts: ["plays", "playing", "play", "played"],
+            ans: 1,
+            en: "After 'They are', we use the '-ing' form 'playing'.",
+            am: "ከ 'They are' በኋላ 'playing' የሚለውን '-ing' ግስ እንጠቀማለን።"
+          }
+        ]
+      },
+      {
+        id: 6,
+        title: "Topic 7 (Unit 4): Countable & Uncountable Nouns and Quantifiers",
+        ruleEn: "Countable nouns can be counted (chair, book, student) and use quantifiers like 'many' and 'few'. Uncountable nouns cannot be counted directly (milk, water, sugar, teff) and use quantifiers like 'much' and 'little'. 'Some' and 'a lot of' work with both.",
+        ruleAm: "የሚቆጠሩ ስሞች (chair, book, student) በቁጥር መቆጠር የሚችሉ ሲሆኑ እንደ 'many' እና 'few' ያሉ መጠን ገላጮችን ይወስዳሉ። የማይቆጠሩ ስሞች (milk, water, sugar, teff) በቀጥታ ስለማይቆጠሩ 'much' እና 'little' ይወስዳሉ። 'Some' እና 'a lot of' ለሁለቱም ያገለግላሉ።",
+        items: [
+          {
+            q: "There is _______ milk in the bottle.",
+            opts: ["many", "few", "a few", "little"],
+            ans: 3,
+            en: "'Milk' is an uncountable noun, so we use 'little' (not 'many' or 'few').",
+            am: "'Milk' (ወተት) የማይቆጠር ስም ስለሆነ 'little' የሚለውን መጠን ገላጭ እንጠቀማለን።"
+          },
+          {
+            q: "There are _______ students in the classroom.",
+            opts: ["many", "a little", "much", "little"],
+            ans: 0,
+            en: "'Students' is a plural countable noun, so 'many' is the right quantifier.",
+            am: "'Students' (ተማሪዎች) የሚቆጠር ስም ስለሆነ 'many' እንጠቀማለን።"
+          },
+          {
+            q: "Which of the following is an uncountable noun?",
+            opts: ["Chair", "Book", "Desk", "Sugar"],
+            ans: 3,
+            en: "'Sugar' cannot be counted as 1, 2, 3 without a unit of measurement (like kilograms), so it is uncountable.",
+            am: "'Sugar' (ስኳር) ያለ መለኪያ በቁጥር ስለማይቆጠር የማይቆጠር ስም ነው።"
+          },
+          {
+            q: "Can you lend me _______ money, please?",
+            opts: ["some", "a few", "few", "many"],
+            ans: 0,
+            en: "'Money' is uncountable, and 'some' is used politely in requests.",
+            am: "'Money' (ገንዘብ) የማይቆጠር ስም ሲሆን በጥያቄ ጊዜ 'some' እንጠቀማለን።"
+          },
+          {
+            q: "There is not _______ milk left in the jug.",
+            opts: ["much", "a few", "few", "many"],
+            ans: 0,
+            en: "In negative sentences with uncountable nouns ('milk'), we use 'much'.",
+            am: "ከማይቆጠሩ ስሞች ('milk') ጋር በአሉታዊ ዓረፍተ ነገር 'much' እንጠቀማለን።"
+          },
+          {
+            q: "We measure uncountable nouns like oil and milk in _______.",
+            opts: ["litres", "kilometers", "meters", "pieces"],
+            ans: 0,
+            en: "Liquids such as oil, milk, and water are measured in 'litres'.",
+            am: "እንደ ዘይት፣ ወተት እና ውሃ ያሉ ፈሳሾች በሊትር ('litres') ይለካሉ።"
+          },
+          {
+            q: "There are _______ books in our school library.",
+            opts: ["much", "little", "a little", "a lot of"],
+            ans: 3,
+            en: "'A lot of' works with plural countable nouns like 'books' to show a large quantity.",
+            am: "'Books' የሚቆጠር የብዙ ቁጥር ስም ሲሆን ብዛቱን ለማሳየት 'a lot of' እንጠቀማለን።"
+          },
+          {
+            q: "Which of the following is a countable noun?",
+            opts: ["Water", "Sand", "Teff", "Duster"],
+            ans: 3,
+            en: "'Duster' can be counted (one duster, two dusters), whereas water, sand, and teff are uncountable.",
+            am: "'Duster' (ማጥፊያ) በቁጥር መቆጠር ስለሚችል የሚቆጠር ስም ነው።"
+          },
+          {
+            q: "_______ people are talking about the new dam.",
+            opts: ["A little", "Much", "Little", "Many"],
+            ans: 3,
+            en: "'People' is a plural countable noun, so we use 'Many'.",
+            am: "'People' (ሰዎች) የሚቆጠር ስም ስለሆነ 'Many' እንጠቀማለን።"
+          },
+          {
+            q: "There is _______ sugar in the glass.",
+            opts: ["a few", "few", "some", "many"],
+            ans: 2,
+            en: "'Some' is used in positive sentences with uncountable nouns like 'sugar'.",
+            am: "ከማይቆጠሩ ስሞች ('sugar') ጋር በአዎንታዊ ዓረፍተ ነገር 'some' እንጠቀማለን።"
+          },
+          {
+            q: "The students in class today are very _______.",
+            opts: ["little", "much", "a little", "few"],
+            ans: 3,
+            en: "'Students' are countable, so a small number of students is described with 'few'.",
+            am: "ተማሪዎች የሚቆጠሩ ስለሆኑ ጥቂት መሆናቸውን ለመግለጽ 'few' እንጠቀማለን።"
+          },
+          {
+            q: "We buy teff and meat in _______.",
+            opts: ["litres", "kilograms", "meters", "cups"],
+            ans: 1,
+            en: "Solid uncountable items like teff, sugar, and meat are measured in 'kilograms'.",
+            am: "እንደ ጤፍ እና ስጋ ያሉ የማይቆጠሩ ነገሮች በኪሎ ግራም ('kilograms') ይለካሉ።"
+          },
+          {
+            q: "There is _______ bread in the basket.",
+            opts: ["a few", "many", "few", "a lot of"],
+            ans: 3,
+            en: "'Bread' is uncountable in English, so 'a lot of' is the only valid option here.",
+            am: "'Bread' (ዳቦ) በእንግሊዝኛ የማይቆጠር ስም ስለሆነ 'a lot of' ትክክለኛው መልስ ነው።"
+          },
+          {
+            q: "Which quantifier is used ONLY with countable nouns?",
+            opts: ["a little", "much", "little", "many"],
+            ans: 3,
+            en: "'Many' is exclusively used with plural countable nouns.",
+            am: "'Many' የሚለው ቃል የሚያገለግለው ለሚቆጠሩ የብዙ ቁጥር ስሞች ብቻ ነው።"
+          },
+          {
+            q: "Countable nouns are nouns that _______.",
+            opts: ["are always liquids", "can be counted", "have no plural form", "cannot be counted"],
+            ans: 1,
+            en: "By definition, countable nouns are items that can be counted individually and have singular and plural forms.",
+            am: "የሚቆጠሩ ስሞች (Countable nouns) ማለት በቁጥር ሊቆጠሩ የሚችሉ ስሞች ማለት ነው።"
+          }
+        ]
+      },
+      {
+        id: 7,
+        title: "Topic 8 (Unit 5): Singular & Plural Noun Formation",
+        ruleEn: "Most nouns form their plural by adding '-s' (lion → lions, cow → cows) or '-es' (potato → potatoes). Some nouns have irregular plurals (man → men, woman → women, tooth → teeth, ox → oxen), and a few stay identical (sheep → sheep).",
+        ruleAm: "አብዛኞቹ ስሞች ብዙ ቁጥር ሲሆኑ '-s' (lion → lions) ወይም '-es' (potato → potatoes) ይጨምራሉ። አንዳንዶቹ ደግሞ መደበኛ ያልሆነ ለውጥ ያደርጋሉ (man → men, woman → women, tooth → teeth, ox → oxen)፤ እንደ 'sheep' ያሉት ደግሞ አይቀየሩም።",
+        items: [
+          {
+            q: "What is the plural form of 'man'?",
+            opts: ["Mans", "Mens", "Manes", "Men"],
+            ans: 3,
+            en: "'Man' is an irregular noun; its plural form changes the vowel to 'Men'.",
+            am: "'Man' (ወንድ) መደበኛ ያልሆነ ስም ሲሆን ብዙ ቁጥሩ 'Men' ይሆናል።"
+          },
+          {
+            q: "What is the plural form of 'tooth'?",
+            opts: ["Tooths", "Teeth", "Toothes", "Teeths"],
+            ans: 1,
+            en: "'Tooth' changes its internal vowels 'oo' to 'ee' in the plural: 'Teeth'.",
+            am: "'Tooth' (ጥርስ) ብዙ ቁጥር ሲሆን 'Teeth' ይሆናል።"
+          },
+          {
+            q: "What is the plural form of 'potato'?",
+            opts: ["Potatoes", "Potatoe", "Potato", "Potatos"],
+            ans: 0,
+            en: "Nouns ending in '-o' like 'potato' add '-es' to become 'Potatoes'.",
+            am: "በ '-o' የሚጨርሰው 'potato' ብዙ ቁጥር ሲሆን '-es' ጨምሮ 'Potatoes' ይሆናል።"
+          },
+          {
+            q: "Which noun stays the same in both singular and plural?",
+            opts: ["Ox", "Sheep", "Boy", "Woman"],
+            ans: 1,
+            en: "'Sheep' has the exact same form for one sheep or many sheep.",
+            am: "'Sheep' (በግ) በነጠላም ሆነ በብዙ ቁጥር ሳይቀየር 'Sheep' ተብሎ ይጻፋል።"
+          },
+          {
+            q: "What is the plural form of 'ox'?",
+            opts: ["Oxs", "Oxes", "Oxen", "Oxens"],
+            ans: 2,
+            en: "'Ox' takes the irregular plural ending '-en' to become 'Oxen'.",
+            am: "'Ox' (በሬ) ብዙ ቁጥር ሲሆን 'Oxen' ይሆናል።"
+          },
+          {
+            q: "What is the plural form of 'woman'?",
+            opts: ["Womanes", "Womens", "Womans", "Women"],
+            ans: 3,
+            en: "'Woman' becomes 'Women' in the plural.",
+            am: "'Woman' (ሴት) ብዙ ቁጥር ሲሆን 'Women' ይሆናል።"
+          },
+          {
+            q: "What is the singular form of 'donkeys'?",
+            opts: ["Donk", "Donkies", "Donkey", "Donke"],
+            ans: 2,
+            en: "Removing the '-s' from 'donkeys' gives the singular noun 'Donkey'.",
+            am: "የ 'donkeys' ነጠላ ስም 'Donkey' (አህያ) ነው።"
+          },
+          {
+            q: "Farmers keep many _______ on their farms.",
+            opts: ["cowes", "cows", "cow", "a cow"],
+            ans: 1,
+            en: "'Many' requires a plural noun, and 'cow' adds '-s' to form 'cows'.",
+            am: "'Many' ብዙ ቁጥር ስለሚፈልግ 'cow' ላይ '-s' ተጨምሮ 'cows' ይሆናል።"
+          },
+          {
+            q: "What is the plural form of 'cash crop'?",
+            opts: ["Cashs crop", "Cash cropes", "Cash crop", "Cash crops"],
+            ans: 3,
+            en: "In the compound noun 'cash crop', we add '-s' to the main noun: 'Cash crops'.",
+            am: "የ 'cash crop' ብዙ ቁጥር 'Cash crops' ነው።"
+          },
+          {
+            q: "Five _______ are flying over the river.",
+            opts: ["bird", "birdes", "birds", "a bird"],
+            ans: 2,
+            en: "The number 'Five' requires the plural form 'birds'.",
+            am: "'Five' (አምስት) ብዙ ቁጥር ስለሆነ 'birds' የሚለውን እንጠቀማለን።"
+          },
+          {
+            q: "Which of the following is a plural noun?",
+            opts: ["Tree", "Lion", "Boy", "Girls"],
+            ans: 3,
+            en: "'Girls' ends in '-s' and refers to more than one girl, making it plural.",
+            am: "'Girls' (ልጃገረዶች) ከአንድ በላይ ስለሆነ የብዙ ቁጥር ስም ነው።"
+          },
+          {
+            q: "A baby has only a few _______.",
+            opts: ["teeth", "tooth", "toothes", "tooths"],
+            ans: 0,
+            en: "'A few' is followed by a plural countable noun, so 'teeth' is correct.",
+            am: "'A few' ብዙ ቁጥር ስለሚከተለው 'teeth' ትክክለኛው መልስ ነው።"
+          },
+          {
+            q: "What is the plural form of 'lion'?",
+            opts: ["Lions", "Lionies", "Liones", "Lion"],
+            ans: 0,
+            en: "'Lion' is a regular noun that simply adds '-s' to form 'Lions'.",
+            am: "'Lion' (አንበሳ) መደበኛ ስም ስለሆነ '-s' በመጨመር 'Lions' ይሆናል።"
+          },
+          {
+            q: "Two _______ are pulling the plough in the field.",
+            opts: ["ox", "oxen", "oxes", "oxs"],
+            ans: 1,
+            en: "Because there are 'Two', we use the irregular plural 'oxen'.",
+            am: "'Two' (ሁለት) ስለሚል 'oxen' የሚለውን የብዙ ቁጥር ስም እንጠቀማለን።"
+          },
+          {
+            q: "All the _______ in Grade 3 are wearing clean uniforms.",
+            opts: ["girls", "girl", "a girl", "girles"],
+            ans: 0,
+            en: "'All the ... are' requires the plural noun 'girls'.",
+            am: "'All the ... are' ብዙ ቁጥር ስለሚጠይቅ 'girls' እንጠቀማለን።"
+          }
+        ]
+      },
+      {
+        id: 8,
+        title: "Topic 9 (Unit 7): The Simple Present Tense & Telling Time",
+        ruleEn: "The Simple Present Tense expresses daily habits, routines, and general truths. For 'He / She / It', the verb adds '-s' or '-es' (and uses 'does / doesn't' in questions/negatives). For 'I / We / You / They', we use the base verb (and 'do / don't'). When telling time: ':30' = half past, ':15' = a quarter past, ':45' = a quarter to the next hour.",
+        ruleAm: "Simple Present Tense የዕለት ተዕለት ልማዶችን እና አጠቃላይ እውነታዎችን ይገልጻል። ለ 'He / She / It' ግሱ '-s' ወይም '-es' ይጨምራል (በጥያቄና በአሉታ 'does / doesn't' ይጠቀማል)። ለ 'I / We / You / They' ግሱ ሳይቀየር ይገባል። ሰዓት ስንናገር ':30' = half past፣ ':15' = a quarter past፣ ':45' = a quarter to (ለሚቀጥለው ሰዓት) እንላለን።",
+        items: [
+          {
+            q: "She _______ an orange every morning.",
+            opts: ["ate", "eats", "eating", "eat"],
+            ans: 1,
+            en: "For third-person singular ('She') in a daily habit ('every morning'), the verb adds '-s': 'eats'.",
+            am: "ለነጠላ ባለቤት ('She') የዕለት ተዕለት ልማድን ስንገልጽ ግሱ '-s' ይጨምራል ('eats')።"
+          },
+          {
+            q: "The sun _______ in the west.",
+            opts: ["set", "sets", "setting", "are setting"],
+            ans: 1,
+            en: "General scientific truths use Simple Present Tense; 'The sun' (it) takes 'sets'.",
+            am: "አጠቃላይ እውነታን ለመግለጽ Simple Present እንጠቀማለን፤ 'The sun' ነጠላ ስለሆነ 'sets' ይወስዳል።"
+          },
+          {
+            q: "Water _______ at 100 degrees centigrade.",
+            opts: ["boil", "are boiling", "boils", "boiling"],
+            ans: 2,
+            en: "'Water' is an uncountable singular subject (it), so the verb takes '-s': 'boils'.",
+            am: "'Water' (ውሃ) ነጠላ ስም ስለሆነ 'boils' የሚለውን ግስ ይወስዳል።"
+          },
+          {
+            q: "I _______ to church on Sunday.",
+            opts: ["go", "going", "goes", "is going"],
+            ans: 0,
+            en: "With 'I', we use the base form of the verb ('go') without '-s'.",
+            am: "ከ 'I' (እኔ) ጋር ግሱ ምንም ሳይጨምር ('go') ይገባል።"
+          },
+          {
+            q: "Alfred _______ up at half past seven every day.",
+            opts: ["gets", "get", "getting", "got"],
+            ans: 0,
+            en: "'Alfred' is singular (he), so the verb adds '-s': 'gets'.",
+            am: "'Alfred' ነጠላ ሰው ስለሆነ ግሱ '-s' ጨምሮ 'gets' ይሆናል።"
+          },
+          {
+            q: "They _______ English and Amharic at school.",
+            opts: ["learns", "learn", "learning", "is learning"],
+            ans: 1,
+            en: "Plural subjects ('They') take the base verb 'learn'.",
+            am: "ለብዙ ቁጥር ባለቤት ('They') ዋናው ግስ ሳይቀየር ('learn') ይገባል።"
+          },
+          {
+            q: "_______ she have breakfast at home?",
+            opts: ["Does", "Are", "Do", "Is"],
+            ans: 0,
+            en: "To ask a Simple Present question with 'she', we start with 'Does'.",
+            am: "በ Simple Present Tense ከ 'she' ጋር ጥያቄ ለመጠየቅ በ 'Does' እንጀምራለን።"
+          },
+          {
+            q: "He _______ walk to school; he catches the bus.",
+            opts: ["aren't", "don't", "doesn't", "isn't"],
+            ans: 2,
+            en: "To make a negative Simple Present sentence with 'He', we use 'doesn't' + base verb.",
+            am: "ከ 'He' ጋር አሉታዊ ዓረፍተ ነገር ለመስራት 'doesn't' እንጠቀማለን።"
+          },
+          {
+            q: "If the clock shows 8:30, the time is _______.",
+            opts: ["half past eight", "a quarter to eight", "a quarter past eight", "eight o'clock"],
+            ans: 0,
+            en: "30 minutes past the hour is read as 'half past' that hour ('half past eight').",
+            am: "8:30 ሲሆን 30 ደቂቃ ስላለፈ 'half past eight' ተብሎ ይነበባል።"
+          },
+          {
+            q: "If the clock shows 7:45, the time is _______.",
+            opts: ["a quarter to eight", "seven o'clock", "half past seven", "a quarter past seven"],
+            ans: 0,
+            en: "7:45 means 15 minutes (a quarter) remaining before 8:00, which is 'a quarter to eight'.",
+            am: "7:45 ማለት ለስምንት ሰዓት ሩብ (15 ደቂቃ) ጉዳይ ማለት ስለሆነ 'a quarter to eight' ይባላል።"
+          },
+          {
+            q: "Senegalese people _______ French.",
+            opts: ["is speaking", "speak", "speaking", "speaks"],
+            ans: 1,
+            en: "'Senegalese people' is plural, so we use the base verb 'speak'.",
+            am: "'Senegalese people' (የሴኔጋል ህዝቦች) ብዙ ቁጥር ስለሆነ 'speak' እንጠቀማለን።"
+          },
+          {
+            q: "The Simple Present Tense is used to describe _______.",
+            opts: ["actions finished last year", "habits and general truths", "actions happening only tomorrow", "actions happening right now"],
+            ans: 1,
+            en: "Simple Present Tense expresses repeated habits, routines, and general truths.",
+            am: "Simple Present Tense የዕለት ተዕለት ልማዶችን እና አጠቃላይ እውነታዎችን ለመግለጽ ያገለግላል።"
+          },
+          {
+            q: "If the clock shows 5:15, the time is _______.",
+            opts: ["a quarter to five", "five o'clock", "half past five", "a quarter past five"],
+            ans: 3,
+            en: "15 minutes after 5:00 is 'a quarter past five'.",
+            am: "5:15 ማለት ከአምስት ሰዓት ሩብ (15 ደቂቃ) አልፏል ማለት ስለሆነ 'a quarter past five' ይባላል።"
+          },
+          {
+            q: "We _______ eat dinner together at half past seven.",
+            opts: ["don't", "doesn't", "aren't", "isn't"],
+            ans: 0,
+            en: "With 'We', negative statements in the Simple Present use 'don't'.",
+            am: "ከ 'We' (እኛ) ጋር አሉታዊ ዓረፍተ ነገር ለመስራት 'don't' እንጠቀማለን።"
+          },
+          {
+            q: "A boxer _______ heavy weights during training.",
+            opts: ["lifts", "lift", "lifting", "are lifting"],
+            ans: 0,
+            en: "'A boxer' is singular (he/she), so we add '-s' to the verb: 'lifts'.",
+            am: "'A boxer' (አንድ ቦክሰኛ) ነጠላ ስለሆነ ግሱ '-s' ጨምሮ 'lifts' ይሆናል።"
+          }
+        ]
+      },
+      {
+        id: 9,
+        title: "Topic 10 (Unit 8): Wh-Questions & Sentence Word Order",
+        ruleEn: "Wh-questions ask for specific information: 'What' (things/animals), 'Who' (people/characters), 'Where' (places), 'Why' (reasons), 'Which' (choice), and 'How often' (frequency). Standard English sentences follow Subject + Verb + Object/Complement order.",
+        ruleAm: "የ 'Wh-' ጥያቄዎች የተለየ መረጃ ለመጠየቅ ያገለግላሉ፦ 'What' (ነገሮችን/እንስሳትን)፣ 'Who' (ሰዎችን)፣ 'Where' (ቦታን)፣ 'Why' (ምክንያትን)፣ 'Which' (ምርጫን)፣ 'How often' (ድግግሞሽን) ይጠይቃሉ። ትክክለኛ የእንግሊዝኛ ዓረፍተ ነገር 'ባለቤት + ግስ + ተሳቢ' ቅደም ተከተል አለው።",
+        items: [
+          {
+            q: "_______ animals are there in your area?",
+            opts: ["Who", "When", "Why", "What"],
+            ans: 3,
+            en: "We use 'What' before a noun ('What animals...') to ask about types of animals.",
+            am: "ስለ እንስሳት አይነት ለመጠየቅ 'What animals...' የሚለውን እንጠቀማለን።"
+          },
+          {
+            q: "_______ won the running race between the rabbit and the tortoise?",
+            opts: ["Where", "What", "Who", "When"],
+            ans: 2,
+            en: "'Who' asks about the winner (the character/person who won the race).",
+            am: "ውድድሩን ያሸነፈው ማን እንደሆነ ለመጠየቅ 'Who' (ማን) እንጠቀማለን።"
+          },
+          {
+            q: "_______ did the rabbit fall asleep during the race?",
+            opts: ["What", "Which", "Who", "Why"],
+            ans: 3,
+            en: "'Why' asks for the reason the rabbit slept during the race.",
+            am: "ጥንቸሏ በውድድሩ መሃል ለምን እንደተኛች ምክንያቱን ለመጠየቅ 'Why' (ለምን) እንጠቀማለን።"
+          },
+          {
+            q: "_______ do wild animals live?",
+            opts: ["Who", "Which", "Where", "What"],
+            ans: 2,
+            en: "'Where' asks about the place or habitat in which wild animals live.",
+            am: "የዱር እንስሳት የሚኖሩበትን ቦታ ለመጠየቅ 'Where' (የት) እንጠቀማለን።"
+          },
+          {
+            q: "Choose the sentence with the correct word order.",
+            opts: ["Is coming our English teacher.", "Our English teacher is coming.", "Coming teacher our English is.", "Teacher English our coming is."],
+            ans: 1,
+            en: "Subject ('Our English teacher') + Helping Verb ('is') + Main Verb ('coming').",
+            am: "ባለቤት ('Our English teacher') + ረዳት ግስ ('is') + ዋና ግስ ('coming') ትክክለኛ ቅደም ተከተል ነው።"
+          },
+          {
+            q: "Reorder the words correctly: is / riding / a / bicycle / Merima",
+            opts: ["Merima is riding a bicycle.", "Riding a bicycle Merima is.", "Bicycle a is riding Merima.", "A bicycle Merima riding is."],
+            ans: 0,
+            en: "Subject ('Merima') + Verb ('is riding') + Object ('a bicycle').",
+            am: "ባለቤት ('Merima') + ግስ ('is riding') + ተሳቢ ('a bicycle') ትክክለኛው ዓረፍተ ነገር ነው።"
+          },
+          {
+            q: "Reorder the words correctly: Dawit / guitar / playing / the / is",
+            opts: ["Playing the guitar Dawit is.", "Dawit is playing the guitar.", "The guitar is Dawit playing.", "Is Dawit playing guitar the."],
+            ans: 1,
+            en: "Subject ('Dawit') + Verb ('is playing') + Object ('the guitar').",
+            am: "ባለቤት ('Dawit') + ግስ ('is playing') + ተሳቢ ('the guitar') ትክክለኛ ቅደም ተከተል ነው።"
+          },
+          {
+            q: "Reorder the words correctly: like / clean / tourists / areas",
+            opts: ["Tourists like clean areas.", "Clean areas tourists like.", "Like tourists clean areas.", "Areas clean like tourists."],
+            ans: 0,
+            en: "Subject ('Tourists') + Verb ('like') + Object ('clean areas').",
+            am: "ባለቤት ('Tourists') + ግስ ('like') + ተሳቢ ('clean areas') ትክክለኛው አወቃቀር ነው።"
+          },
+          {
+            q: "_______ often do you clean your house?",
+            opts: ["What", "How", "Which", "Who"],
+            ans: 1,
+            en: "'How often' is the question phrase used to ask about frequency.",
+            am: "አንድን ነገር በምን ያህል ድግግሞሽ እንደምናደርግ ለመጠየቅ 'How often' እንጠቀማለን።"
+          },
+          {
+            q: "Reorder the words correctly: your / keep / clean / always / environment",
+            opts: ["Clean always keep environment your.", "Environment your clean always keep.", "Keep clean environment your always.", "Always keep your environment clean."],
+            ans: 3,
+            en: "Adverb ('Always') + Imperative Verb ('keep') + Object ('your environment') + Adjective ('clean').",
+            am: "'Always keep your environment clean.' (ሁልጊዜ አካባቢህን በንጽህና ያዝ) ትክክለኛው ቅደም ተከተል ነው።"
+          },
+          {
+            q: "_______ is the time now?",
+            opts: ["What", "Why", "Where", "Who"],
+            ans: 0,
+            en: "'What is the time now?' is the standard question to ask for the current time.",
+            am: "ሰዓቱ ስንት እንደሆነ ለመጠየቅ 'What is the time now?' እንላለን።"
+          },
+          {
+            q: "Reorder the words correctly: students / homework / the / doing / their / are",
+            opts: ["The students are doing their homework.", "Doing their homework the students are.", "Homework their are doing the students.", "Are the students doing homework their."],
+            ans: 0,
+            en: "Subject ('The students') + Verb ('are doing') + Object ('their homework').",
+            am: "'The students are doing their homework.' (ተማሪዎቹ የቤት ስራቸውን እየሰሩ ነው) ትክክል ነው።"
+          },
+          {
+            q: "_______ is the referee of the race? A fox.",
+            opts: ["When", "Who", "Where", "What"],
+            ans: 1,
+            en: "Because the answer identifies the referee ('A fox'), the question asks 'Who'.",
+            am: "መልሱ ዳኛውን ('A fox') ስለሚገልጽ ጥያቄው በ 'Who' (ማን) መጀመር አለበት።"
+          },
+          {
+            q: "Reorder the words correctly: going / to / the / school / girls / and / boys / are",
+            opts: ["School to going are the boys and girls.", "Are going to school boys and the girls.", "Going to school the boys and girls are.", "The boys and girls are going to school."],
+            ans: 3,
+            en: "Subject ('The boys and girls') + Verb ('are going') + Place ('to school').",
+            am: "'The boys and girls are going to school.' (ወንዶቹና ሴቶቹ ልጆች ወደ ትምህርት ቤት እየሄዱ ነው) ትክክል ነው።"
+          },
+          {
+            q: "_______ animal can run faster, a rabbit or a tortoise?",
+            opts: ["Who", "Which", "Where", "When"],
+            ans: 1,
+            en: "We use 'Which' when choosing between a limited set of options (a rabbit or a tortoise).",
+            am: "ከተወሰኑ አማራጮች (ጥንቸል ወይም ኤሊ) መካከል ለመምረጥ 'Which' (የትኛው) እንጠቀማለን።"
+          }
+        ]
+      },
+      {
+        id: 10,
+        title: "Topic 11 (Unit 9): The Simple Future Tense",
+        ruleEn: "The Simple Future Tense talks about actions that will happen in the future (tomorrow, next week). It is formed using 'will / shall + base verb' or 'am / is / are going to + base verb'.",
+        ruleAm: "የወደፊት ጊዜ (Simple Future Tense) ወደፊት (ነገ፣ በሚቀጥለው ሳምንት) የሚፈጸሙ ድርጊቶችን ይገልጻል። አመሰራረቱም 'will / shall + ዋና ግስ' ወይም 'am / is / are going to + ዋና ግስ' ነው።",
+        items: [
+          {
+            q: "My father _______ plough the land tomorrow.",
+            opts: ["will", "was", "is", "has"],
+            ans: 0,
+            en: "'Tomorrow' indicates future time, and 'will + base verb (plough)' forms the Simple Future.",
+            am: "'Tomorrow' (ነገ) የወደፊት ጊዜን ስለሚያሳይ 'will' እንጠቀማለን።"
+          },
+          {
+            q: "Tomorrow is Sunday, so all students _______ attend the concert.",
+            opts: ["does", "was", "will", "is going to"],
+            ans: 2,
+            en: "'all students' is plural, and 'will' works with all subjects to show future action.",
+            am: "'all students' ብዙ ቁጥር ስለሆነ 'will' ትክክለኛው የወደፊት ጊዜ አመልካች ነው።"
+          },
+          {
+            q: "She _______ bake the best cookies for the holiday.",
+            opts: ["am going to", "is going to", "are going to", "were"],
+            ans: 1,
+            en: "With the singular pronoun 'She', we use 'is going to' + base verb.",
+            am: "ከ 'She' (እሷ) ጋር 'is going to' እንጠቀማለን።"
+          },
+          {
+            q: "I _______ pack my bags tonight before the trip.",
+            opts: ["will to", "is going to", "shall", "are"],
+            ans: 2,
+            en: "'Shall' (or 'will') is used with 'I' and 'we' followed directly by the base verb ('pack').",
+            am: "ከ 'I' እና 'we' ጋር 'shall' (ወይም 'will') በመጠቀም የወደፊት ድርጊትን እንገልጻለን።"
+          },
+          {
+            q: "They _______ visit the museum next week.",
+            opts: ["is going to", "was", "are going to", "am going to"],
+            ans: 2,
+            en: "With the plural subject 'They', we use 'are going to'.",
+            am: "ከ 'They' (እነሱ) ጋር 'are going to' እንጠቀማለን።"
+          },
+          {
+            q: "My father will _______ 55 years old next month.",
+            opts: ["turns", "turn", "turning", "turned"],
+            ans: 1,
+            en: "After the modal 'will', we always use the base form of the verb ('turn').",
+            am: "ከ 'will' በኋላ የሚመጣው ግስ ሁልጊዜ ሳይቀየር ('turn') ይገባል።"
+          },
+          {
+            q: "We _______ watch television in the evening.",
+            opts: ["am going to", "is going to", "has", "will"],
+            ans: 3,
+            en: "'We will watch' expresses a future action planned for the evening.",
+            am: "ማታ ላይ የሚደረግን ነገር ለመግለጽ 'We will watch' እንጠቀማለን።"
+          },
+          {
+            q: "Emma _______ hike up the mountain on Saturday.",
+            opts: ["are going to", "were", "is going to", "am"],
+            ans: 2,
+            en: "'Emma' is singular (she), so 'is going to' is correct.",
+            am: "'Emma' ነጠላ ስለሆነች 'is going to' ትክክለኛው መልስ ነው።"
+          },
+          {
+            q: "Paul _______ play the piano at the school concert.",
+            opts: ["will", "were", "are", "am"],
+            ans: 0,
+            en: "'Paul will play' shows what Paul is going to do at the upcoming concert.",
+            am: "ፖል በመጪው ዝግጅት ላይ የሚያደርገውን ለመግለጽ 'will' እንጠቀማለን።"
+          },
+          {
+            q: "Kelbessa and Urgessa _______ buy sweets from the shop.",
+            opts: ["am going to", "is going to", "are going to", "was"],
+            ans: 2,
+            en: "'Kelbessa and Urgessa' are two people (plural), so we use 'are going to'.",
+            am: "'Kelbessa and Urgessa' ሁለት ሰዎች (ብዙ ቁጥር) ስለሆኑ 'are going to' እንጠቀማለን።"
+          },
+          {
+            q: "After 'will' or 'shall', we always use the _______ of the verb.",
+            opts: ["base form", "past tense", "-s form", "-ing form"],
+            ans: 0,
+            en: "Modal auxiliaries 'will' and 'shall' are always followed by the base (infinitive) form without 'to'.",
+            am: "ከ 'will' እና 'shall' በኋላ ሁልጊዜ የግሱ ዋና መሰረታዊ ቅርጽ (base form) ይገባል።"
+          },
+          {
+            q: "Sara _______ cook breakfast tomorrow morning.",
+            opts: ["are going to", "is going to", "am going to", "were"],
+            ans: 1,
+            en: "'Sara' is singular (she), so 'is going to' is required.",
+            am: "'Sara' ነጠላ ስለሆነች 'is going to' እንጠቀማለን።"
+          },
+          {
+            q: "The Simple Future Tense is used to talk about actions that will happen _______.",
+            opts: ["yesterday", "last year", "in the future", "two days ago"],
+            ans: 2,
+            en: "Simple Future refers to events that have not happened yet and will occur in the future.",
+            am: "Simple Future Tense ወደፊት ('in the future') የሚፈጸሙ ድርጊቶችን ለመናገር ያገለግላል።"
+          },
+          {
+            q: "He _______ paint the house next Monday.",
+            opts: ["will", "are going to", "am", "were"],
+            ans: 0,
+            en: "'next Monday' signals future time, so 'will' is the correct choice.",
+            am: "'next Monday' (በሚቀጥለው ሰኞ) የወደፊት ጊዜ ስለሆነ 'will' እንጠቀማለን።"
+          },
+          {
+            q: "Derartu _______ attend class tomorrow morning.",
+            opts: ["are", "will", "am", "were"],
+            ans: 1,
+            en: "'Derartu will attend' correctly expresses her future attendance tomorrow morning.",
+            am: "ደራርቱ ነገ ጠዋት ክፍል እንደምትገባ ለመግለጽ 'will' እንጠቀማለን።"
+          }
+        ]
+      },
+      {
+        id: 11,
+        title: "Topic 12 (Units 6 & 10): Comparison & Contrast (Comparatives & 'as ... as')",
+        ruleEn: "To compare two different things, short adjectives add '-er' + 'than' (taller than, hotter than, drier than), while longer adjectives use 'more + adjective + than' (more intelligent than, more expensive than). To show two things are equal, we use 'as + adjective + as' (as tall as).",
+        ruleAm: "ሁለት የሚለያዩ ነገሮችን ለማወዳደር አጫጭር ቅጽሎች ላይ '-er + than' እንጨምራለን (taller than, hotter than, drier than)፤ ረጃጅም ቅጽሎች ደግሞ 'more + ቅጽል + than' ይወስዳሉ (more intelligent than, more expensive than)። ሁለት ነገሮች እኩል መሆናቸውን ለማሳየት 'as + ቅጽል + as' እንጠቀማለን።",
+        items: [
+          {
+            q: "Tariku is _______ than Lendamo.",
+            opts: ["as tall", "tallest", "tall", "taller"],
+            ans: 3,
+            en: "Because 'than' is used to compare two people, the short adjective 'tall' becomes 'taller'.",
+            am: "ሁለት ሰዎችን ለማወዳደር 'than' ስላለ 'tall' ወደ 'taller' ይቀየራል።"
+          },
+          {
+            q: "Taye is _______ Teklay.",
+            opts: ["tallest", "taller", "as tall as", "more tall"],
+            ans: 2,
+            en: "Without 'than', we show equal height between Taye and Teklay using 'as tall as'.",
+            am: "ታዬ እና ተክላይ እኩል ቁመት እንዳላቸው ለማሳየት 'as tall as' እንጠቀማለን።"
+          },
+          {
+            q: "Mahlet is _______ than Almaz.",
+            opts: ["heaviest", "more heavy", "heavy", "heavier"],
+            ans: 3,
+            en: "Adjectives ending in '-y' like 'heavy' change 'y' to 'i' and add '-er' before 'than' ('heavier').",
+            am: "በ '-y' የሚጨርሰው 'heavy' ሲወዳደር 'y' ወደ 'i' ተቀይሮ 'heavier' ይሆናል።"
+          },
+          {
+            q: "Zeberga is _______ than Hagos.",
+            opts: ["more intelligent", "intelligent", "as intelligent", "intelligenter"],
+            ans: 0,
+            en: "'Intelligent' is a long multi-syllable adjective, so we use 'more intelligent' before 'than'.",
+            am: "'Intelligent' ረጅም ቅጽል ስለሆነ ለማወዳደር 'more intelligent' እንጠቀማለን።"
+          },
+          {
+            q: "Fufa is _______ than Ahmed.",
+            opts: ["shorter", "more short", "short", "shortest"],
+            ans: 0,
+            en: "'Short' is a one-syllable adjective, so its comparative form is 'shorter'.",
+            am: "'Short' አጭር ቅጽል ስለሆነ '-er' በመጨመር 'shorter' ይሆናል።"
+          },
+          {
+            q: "Honey is _______ than oil.",
+            opts: ["expensiver", "expensive", "more expensive", "as expensive"],
+            ans: 2,
+            en: "'Expensive' is a long adjective, so we form the comparative with 'more expensive'.",
+            am: "'Expensive' ረጅም ቅጽል ስለሆነ 'more expensive' እንላለን።"
+          },
+          {
+            q: "Tamiru is _______ Dawit.",
+            opts: ["older", "oldest", "more old", "as old as"],
+            ans: 3,
+            en: "There is no 'than' in the sentence, so 'as old as' shows Tamiru and Dawit are the same age.",
+            am: "ዓረፍተ ነገሩ ውስጥ 'than' ስለሌለ እኩል እድሜ እንዳላቸው ለመግለጽ 'as old as' እንጠቀማለን።"
+          },
+          {
+            q: "An elephant is _______ than a buffalo.",
+            opts: ["bigger", "more big", "big", "biggest"],
+            ans: 0,
+            en: "'Big' doubles its final consonant 'g' and adds '-er' before 'than' ('bigger').",
+            am: "'Big' ሲወዳደር የመጨረሻውን 'g' በማጥበቅ 'bigger' ይሆናል።"
+          },
+          {
+            q: "The weather today is _______ than yesterday's.",
+            opts: ["colder", "cold", "coldest", "more cold"],
+            ans: 0,
+            en: "'Cold' adds '-er' before 'than' to compare today's weather with yesterday's ('colder').",
+            am: "የዛሬውን የአየር ንብረት ከትናንቱ ጋር ለማወዳደር 'colder' እንጠቀማለን።"
+          },
+          {
+            q: "Cutting trees results in _______ places.",
+            opts: ["more dry", "drier", "dry", "driest"],
+            ans: 1,
+            en: "'Dry' changes 'y' to 'i' and adds '-er' to become 'drier'.",
+            am: "'Dry' (ደረቅ) ሲወዳደር 'y' ወደ 'i' ተቀይሮ 'drier' (ይበልጥ ደረቅ) ይሆናል።"
+          },
+          {
+            q: "Halima is _______ than Merima.",
+            opts: ["fatter", "fattest", "fat", "more fat"],
+            ans: 0,
+            en: "'Fat' doubles the final 't' and adds '-er' before 'than' ('fatter').",
+            am: "'Fat' ሲወዳደር 't' በማጥበቅ 'fatter' ይሆናል።"
+          },
+          {
+            q: "Fikirte is _______ than Tsion.",
+            opts: ["more helpful", "helpfuler", "helpful", "as helpful"],
+            ans: 0,
+            en: "'Helpful' takes 'more' in comparative form: 'more helpful than'.",
+            am: "'Helpful' ሲወዳደር 'more helpful' ይሆናል።"
+          },
+          {
+            q: "Regassa is _______ Haftom.",
+            opts: ["as young as", "youngest", "younger", "more young"],
+            ans: 0,
+            en: "'as young as' expresses equal age between Regassa and Haftom.",
+            am: "ረጋሳ እና ሀፍቶም በእድሜ እኩል መሆናቸውን ለማሳየት 'as young as' እንጠቀማለን።"
+          },
+          {
+            q: "Daniel is _______ than Fanuel.",
+            opts: ["cleverer", "as clever", "clever", "cleverest"],
+            ans: 0,
+            en: "Comparing Daniel and Fanuel with 'than' uses the comparative 'cleverer'.",
+            am: "ዳንኤልን እና ፋኑኤልን ለማወዳደር 'cleverer' እንጠቀማለን።"
+          },
+          {
+            q: "Cutting trees makes an area _______ than before.",
+            opts: ["hottest", "hot", "hotter", "more hot"],
+            ans: 2,
+            en: "'Hot' doubles the 't' and adds '-er' before 'than' ('hotter').",
+            am: "'Hot' (ሞቃት) ሲወዳደር 't' በማጥበቅ 'hotter' (ይበልጥ ሞቃት) ይሆናል።"
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & STORAGE
+    // =========================================================================
+    const TEACHER_EMAIL = "mesayferedegn2@gmail.com";
+    const STORAGE_KEY = "yt_grade3_quiz_submissions_v1";
+
+    let activeQuestions = [];   // Flattened array of question objects for current session
+    let userAnswers = {};       // Map: questionIndex -> chosenOptionIndex (irreversible)
+    let currentIndex = 0;
+    let studentName = "";
+    let studentId = "";
+    let selectedScopeLabel = "All 12 Grammar Topics (180 Items)";
+    let isSubmitted = false;
+
+    // Narrator State
+    let autoNarrate = true;
+    let selectedBritishVoice = null;
+
+    // =========================================================================
+    // 3. DEDICATED BRITISH FEMALE NARRATOR (Web Speech API)
+    // =========================================================================
+    function loadBritishFemaleVoice() {
+      if (!("speechSynthesis" in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices || voices.length === 0) return;
+
+      // Priority list for British Female voices across browsers/OS
+      const preferredNames = [
+        "Google UK English Female",
+        "Microsoft Libby Online (Natural) - English (United Kingdom)",
+        "Microsoft Sonia Online (Natural) - English (United Kingdom)",
+        "Microsoft Hazel Desktop - English (Great Britain)",
+        "Microsoft Susan Desktop - English (Great Britain)",
+        "Serena",
+        "Kate",
+        "Daniel" // fallback en-GB if no female name matches
+      ];
+
+      for (const name of preferredNames) {
+        const match = voices.find(v => v.name.includes(name));
+        if (match && !match.name.includes("Male")) {
+          selectedBritishVoice = match;
+          return;
+        }
+      }
+
+      // General en-GB female heuristic
+      const gbFemale = voices.find(v =>
+        (v.lang === "en-GB" || v.lang === "en_GB") &&
+        /female|woman|libby|sonia|hazel|susan|serena|kate|amy|emma|fiona/i.test(v.name)
+      );
+      if (gbFemale) {
+        selectedBritishVoice = gbFemale;
+        return;
+      }
+
+      // Any en-GB voice
+      const anyGb = voices.find(v => v.lang === "en-GB" || v.lang === "en_GB");
+      if (anyGb) {
+        selectedBritishVoice = anyGb;
+        return;
+      }
+
+      // Fallback English female voice
+      const anyEnFemale = voices.find(v =>
+        v.lang.startsWith("en") && /female|woman|zira|samantha|victoria|karen/i.test(v.name)
+      );
+      selectedBritishVoice = anyEnFemale || voices.find(v => v.lang.startsWith("en")) || voices[0];
+    }
+
+    if ("speechSynthesis" in window) {
+      loadBritishFemaleVoice();
+      window.speechSynthesis.onvoiceschanged = loadBritishFemaleVoice;
+    }
+
+    function speakBritish(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      if (!selectedBritishVoice) loadBritishFemaleVoice();
+
+      // Clean blanks like _______ so narrator reads "blank" naturally
+      const cleanedText = text.replace(/_{2,}/g, " blank ");
+      const utterance = new SpeechSynthesisUtterance(cleanedText);
+      if (selectedBritishVoice) {
+        utterance.voice = selectedBritishVoice;
+      }
+      utterance.lang = "en-GB";
+      utterance.rate = 0.96;
+      utterance.pitch = 1.08; // Natural warm female pitch
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function toggleVoiceAuto() {
+      autoNarrate = !autoNarrate;
+      const label = document.getElementById("voiceAutoLabel");
+      const dot = document.getElementById("voiceStatusDot");
+      label.textContent = autoNarrate ? "ON" : "OFF";
+      dot.className = autoNarrate
+        ? "w-2 h-2 rounded-full bg-emerald-500"
+        : "w-2 h-2 rounded-full bg-slate-400";
+      if (!autoNarrate && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      } else {
+        speakBritish("British female narrator enabled.");
+      }
+    }
+
+    function testBritishVoice() {
+      speakBritish("Hello! Welcome to Y T Tutorial Center for Kids. I am your British English narrator. Good luck with your Grade 3 grammar quiz!");
+      showToast("🔊", "Playing British female narrator sample...");
+    }
+
+    function narrateCurrentQuestion() {
+      const item = activeQuestions[currentIndex];
+      if (!item) return;
+      const letters = ["A", "B", "C", "D"];
+      const optsSpeech = item.opts.map((o, idx) => `Option ${letters[idx]}: ${o}`).join(". ");
+      speakBritish(`Question ${currentIndex + 1}. ${item.q}. ${optsSpeech}`);
+    }
+
+    function narrateExplanation() {
+      const item = activeQuestions[currentIndex];
+      if (!item) return;
+      const letters = ["A", "B", "C", "D"];
+      const correctLetter = letters[item.ans];
+      const correctText = item.opts[item.ans];
+      speakBritish(`The correct answer is ${correctLetter}, ${correctText}. ${item.en}`);
+    }
+
+    // =========================================================================
+    // 4. NON-BLOCKING TOAST NOTIFICATIONS
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(icon, message) {
+      const banner = document.getElementById("toastBanner");
+      document.getElementById("toastIcon").textContent = icon;
+      document.getElementById("toastMessage").textContent = message;
+      banner.classList.remove("hidden");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add("hidden");
+      }, 4200);
+    }
+
+    function hideToast() {
+      document.getElementById("toastBanner").classList.add("hidden");
+    }
+
+    // =========================================================================
+    // 5. QUIZ INITIALIZATION & NAVIGATION
+    // =========================================================================
+    function buildQuestionList(scopeValue) {
+      const list = [];
+      TOPICS_RAW.forEach((topic) => {
+        if (scopeValue === "ALL" || String(topic.id) === String(scopeValue)) {
+          topic.items.forEach((item, idxInTopic) => {
+            list.push({
+              globalIdx: list.length,
+              topicId: topic.id,
+              topicTitle: topic.title,
+              topicRuleEn: topic.ruleEn,
+              topicRuleAm: topic.ruleAm,
+              numInTopic: idxInTopic + 1,
+              q: item.q,
+              opts: item.opts,
+              ans: item.ans,
+              en: item.en,
+              am: item.am
+            });
+          });
+        }
+      });
+      return list;
+    }
+
+    function startQuiz() {
+      const nameVal = document.getElementById("studentNameInput").value.trim();
+      const idVal = document.getElementById("studentIdInput").value.trim();
+      const scopeSelect = document.getElementById("topicScopeSelect");
+      const scopeVal = scopeSelect.value;
+
+      if (!nameVal) {
+        showToast("⚠️", "Please enter your Full Name before starting the quiz.");
+        document.getElementById("studentNameInput").focus();
+        return;
+      }
+      if (!idVal) {
+        showToast("⚠️", "Please enter your Student ID Number before starting the quiz.");
+        document.getElementById("studentIdInput").focus();
+        return;
+      }
+
+      studentName = nameVal;
+      studentId = idVal;
+      selectedScopeLabel = scopeSelect.options[scopeSelect.selectedIndex].text;
+      activeQuestions = buildQuestionList(scopeVal);
+      userAnswers = {};
+      currentIndex = 0;
+      isSubmitted = false;
+
+      // Update Header / Student Badge
+      document.getElementById("displayStudentName").textContent = studentName;
+      document.getElementById("displayStudentId").textContent = studentId;
+      const initials = studentName
+        .split(/\s+/)
+        .slice(0, 2)
+        .map(w => w[0]?.toUpperCase() || "")
+        .join("");
+      document.getElementById("studentInitials").textContent = initials || "ST";
+
+      document.getElementById("totalQuestionsText").textContent = activeQuestions.length;
+      document.getElementById("totalQuestionsText2").textContent = activeQuestions.length;
+      document.getElementById("totalQNum").textContent = activeQuestions.length;
+
+      // Switch Screen
+      document.getElementById("startScreen").classList.add("hidden");
+      document.getElementById("resultScreen").classList.add("hidden");
+      document.getElementById("quizScreen").classList.remove("hidden");
+
+      renderQuestion();
+      if (autoNarrate) {
+        narrateCurrentQuestion();
+      }
+    }
+
+    function renderQuestion() {
+      const item = activeQuestions[currentIndex];
+      if (!item) return;
+
+      const total = activeQuestions.length;
+      const answeredCount = Object.keys(userAnswers).length;
+      const scoreCount = calculateScore();
+
+      document.getElementById("liveScoreText").textContent = scoreCount;
+      document.getElementById("answeredCountText").textContent = answeredCount;
+      document.getElementById("currentQNum").textContent = currentIndex + 1;
+      document.getElementById("questionTopicBadge").textContent = item.topicTitle;
+      document.getElementById("questionStemText").textContent = `${currentIndex + 1}. ${item.q}`;
+
+      // Update progress bar
+      const pct = Math.round((answeredCount / total) * 100);
+      document.getElementById("progressBarFill").style.width = `${pct}%`;
+
+      // Check if already answered (irreversible state)
+      const hasAnswered = Object.prototype.hasOwnProperty.call(userAnswers, currentIndex);
+      const chosenIdx = hasAnswered ? userAnswers[currentIndex] : null;
+      const isCorrect = hasAnswered && chosenIdx === item.ans;
+
+      const lockHint = document.getElementById("lockStatusHint");
+      if (hasAnswered) {
+        lockHint.innerHTML = `<span class="inline-flex items-center gap-1 text-indigo-700 font-semibold">🔒 Answer locked (Irreversible). Review the explanation below or move to another question.</span>`;
+      } else {
+        lockHint.textContent = "Click a button below to lock in your answer. Choices are irreversible.";
+      }
+
+      // Render Option Buttons in the same row on desktop
+      const letters = ["A", "B", "C", "D"];
+      const container = document.getElementById("optionsContainer");
+      container.innerHTML = "";
+
+      item.opts.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+
+        let styleClasses =
+          "w-full text-left px-4 py-3.5 rounded-2xl border-2 font-semibold text-sm transition flex items-center justify-between gap-2 ";
+
+        if (!hasAnswered) {
+          styleClasses +=
+            "bg-slate-50 hover:bg-indigo-50 border-slate-200 hover:border-indigo-400 text-slate-800 cursor-pointer active:scale-[0.99]";
+        } else {
+          // Irreversible locked state
+          btn.disabled = true;
+          btn.classList.add("cursor-not-allowed");
+
+          if (idx === item.ans) {
+            // Always highlight the correct answer in green
+            styleClasses += "bg-emerald-50 border-emerald-500 text-emerald-950 shadow-sm";
+          } else if (idx === chosenIdx && chosenIdx !== item.ans) {
+            // Highlight the wrong choice in red
+            styleClasses += "bg-rose-50 border-rose-500 text-rose-950";
+          } else {
+            styleClasses += "bg-slate-50/60 border-slate-200 text-slate-400 opacity-75";
+          }
+        }
+
+        btn.className = styleClasses;
+
+        let badgeHtml = `<span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ${
+          !hasAnswered
+            ? "bg-white border border-slate-300 text-indigo-700"
+            : idx === item.ans
+            ? "bg-emerald-600 text-white"
+            : idx === chosenIdx
+            ? "bg-rose-600 text-white"
+            : "bg-slate-200 text-slate-500"
+        }">${letters[idx]}</span>`;
+
+        let statusIcon = "";
+        if (hasAnswered) {
+          if (idx === item.ans) statusIcon = `<span class="text-emerald-600 font-extrabold text-base">✓</span>`;
+          else if (idx === chosenIdx) statusIcon = `<span class="text-rose-600 font-extrabold text-base">✕</span>`;
+        }
+
+        btn.innerHTML = `
+          <div class="flex items-center gap-2.5">
+            ${badgeHtml}
+            <span>${optText}</span>
+          </div>
+          ${statusIcon}
+        `;
+
+        if (!hasAnswered) {
+          btn.onclick = () => handleSelectOption(idx);
+        }
+
+        container.appendChild(btn);
+      });
+
+      // Instant Bilingual Feedback Panel
+      const feedbackPanel = document.getElementById("feedbackPanel");
+      if (hasAnswered) {
+        feedbackPanel.classList.remove("hidden");
+        const verdict = document.getElementById("feedbackVerdict");
+        if (isCorrect) {
+          feedbackPanel.className =
+            "rounded-2xl p-5 border-2 border-emerald-300 bg-emerald-50/70 space-y-3 animate-fade-slide";
+          verdict.className = "font-extrabold text-base text-emerald-800 flex items-center gap-2";
+          verdict.innerHTML = `<span>🎉 Correct! Well done! (${letters[item.ans]}. ${item.opts[item.ans]})</span>`;
+        } else {
+          feedbackPanel.className =
+            "rounded-2xl p-5 border-2 border-rose-300 bg-rose-50/70 space-y-3 animate-fade-slide";
+          verdict.className = "font-extrabold text-base text-rose-800 flex items-center gap-2";
+          verdict.innerHTML = `<span>❌ Incorrect! You selected ${letters[chosenIdx]}. The correct answer is <span class="underline text-emerald-800">${letters[item.ans]}. ${item.opts[item.ans]}</span>.</span>`;
+        }
+
+        // Rich elaborated bilingual explanations (Question-specific + Grammar Rule context)
+        document.getElementById("explanationEnText").textContent = `${item.en} — [Grammar Rule: ${item.topicRuleEn}]`;
+        document.getElementById("explanationAmText").textContent = `${item.am} — [የሰዋስው ህግ፦ ${item.topicRuleAm}]`;
+      } else {
+        feedbackPanel.classList.add("hidden");
+      }
+
+      // Update Navigation Buttons
+      document.getElementById("prevBtn").disabled = currentIndex === 0;
+      const skipNextLabel = document.getElementById("skipNextLabel");
+      if (currentIndex === total - 1) {
+        skipNextLabel.textContent = "Jump to Unanswered →";
+      } else {
+        skipNextLabel.textContent = hasAnswered ? "Next Question →" : "Skip / Jump Next →";
+      }
+    }
+
+    function handleSelectOption(chosenIdx) {
+      // Enforce irreversibility: ignore if already answered
+      if (Object.prototype.hasOwnProperty.call(userAnswers, currentIndex)) {
+        return;
+      }
+
+      userAnswers[currentIndex] = chosenIdx;
+      const item = activeQuestions[currentIndex];
+      const isCorrect = chosenIdx === item.ans;
+      const letters = ["A", "B", "C", "D"];
+
+      renderQuestion();
+
+      if (autoNarrate) {
+        if (isCorrect) {
+          speakBritish(`Correct! ${item.en}`);
+        } else {
+          speakBritish(`Incorrect. The correct answer is ${letters[item.ans]}, ${item.opts[item.ans]}. ${item.en}`);
+        }
+      }
+    }
+
+    function goPrev() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+        if (autoNarrate) narrateCurrentQuestion();
+      }
+    }
+
+    function goNextOrSkip() {
+      const total = activeQuestions.length;
+      if (currentIndex < total - 1) {
+        currentIndex++;
+        renderQuestion();
+        if (autoNarrate) narrateCurrentQuestion();
+      } else {
+        // On last question: jump to first unanswered question if any exist
+        const firstUnanswered = activeQuestions.findIndex(
+          (_, idx) => !Object.prototype.hasOwnProperty.call(userAnswers, idx)
+        );
+        if (firstUnanswered !== -1) {
+          currentIndex = firstUnanswered;
+          renderQuestion();
+          showToast("↪️", `Jumped to unanswered Question ${firstUnanswered + 1}.`);
+          if (autoNarrate) narrateCurrentQuestion();
+        } else {
+          showToast("✅", "You have answered all questions! Click 'Submit Quiz' to view your final report.");
+        }
+      }
+    }
+
+    // =========================================================================
+    // 6. QUESTION JUMPER MODAL
+    // =========================================================================
+    function openJumperModal() {
+      const container = document.getElementById("jumperGridContainer");
+      container.innerHTML = "";
+
+      // Group active questions by topic
+      const grouped = {};
+      activeQuestions.forEach((item, idx) => {
+        if (!grouped[item.topicTitle]) grouped[item.topicTitle] = [];
+        grouped[item.topicTitle].push({ item, idx });
+      });
+
+      Object.entries(grouped).forEach(([topicTitle, list]) => {
+        const block = document.createElement("div");
+        block.className = "space-y-2";
+
+        const heading = document.createElement("div");
+        heading.className = "text-xs font-extrabold text-indigo-900";
+        heading.textContent = topicTitle;
+        block.appendChild(heading);
+
+        const grid = document.createElement("div");
+        grid.className = "grid grid-cols-5 sm:grid-cols-10 gap-1.5";
+
+        list.forEach(({ item, idx }) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.textContent = idx + 1;
+
+          const answered = Object.prototype.hasOwnProperty.call(userAnswers, idx);
+          let cls = "py-2 rounded-lg text-xs font-bold border transition ";
+          if (idx === currentIndex) {
+            cls += "ring-2 ring-indigo-600 ";
+          }
+          if (!answered) {
+            cls += "bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-300";
+          } else if (userAnswers[idx] === item.ans) {
+            cls += "bg-emerald-500 text-white border-emerald-600";
+          } else {
+            cls += "bg-rose-500 text-white border-rose-600";
+          }
+          btn.className = cls;
+          btn.onclick = () => {
+            currentIndex = idx;
+            closeJumperModal();
+            renderQuestion();
+            if (autoNarrate) narrateCurrentQuestion();
+          };
+          grid.appendChild(btn);
+        });
+
+        block.appendChild(grid);
+        container.appendChild(block);
+      });
+
+      document.getElementById("jumperModal").classList.remove("hidden");
+    }
+
+    function closeJumperModal() {
+      document.getElementById("jumperModal").classList.add("hidden");
+    }
+
+    // =========================================================================
+    // 7. AUTO-GRADING, SUBMISSION & TEACHER DASHBOARD
+    // =========================================================================
+    function calculateScore() {
+      let score = 0;
+      activeQuestions.forEach((item, idx) => {
+        if (Object.prototype.hasOwnProperty.call(userAnswers, idx) && userAnswers[idx] === item.ans) {
+          score++;
+        }
+      });
+      return score;
+    }
+
+    function getLetterGrade(pct) {
+      if (pct >= 90) return "A+ (Excellent)";
+      if (pct >= 80) return "A (Very Good)";
+      if (pct >= 70) return "B (Good)";
+      if (pct >= 60) return "C (Satisfactory)";
+      if (pct >= 50) return "D (Pass)";
+      return "F (Needs Practice)";
+    }
+
+    function submitQuiz() {
+      const total = activeQuestions.length;
+      const answered = Object.keys(userAnswers).length;
+      const score = calculateScore();
+      const pct = total > 0 ? Math.round((score / total) * 100) : 0;
+      const gradeLabel = getLetterGrade(pct);
+
+      if (answered < total && !isSubmitted) {
+        showToast(
+          "ℹ️",
+          `Submitting with ${answered} of ${total} answered (${total - answered} unanswered scored as 0).`
+        );
+      }
+
+      // Compute topic breakdown
+      const topicStats = {};
+      activeQuestions.forEach((item, idx) => {
+        if (!topicStats[item.topicTitle]) {
+          topicStats[item.topicTitle] = { correct: 0, total: 0 };
+        }
+        topicStats[item.topicTitle].total++;
+        if (userAnswers[idx] === item.ans) {
+          topicStats[item.topicTitle].correct++;
+        }
+      });
+
+      // Save submission record to Teacher Dashboard (localStorage) once per attempt
+      if (!isSubmitted) {
+        isSubmitted = true;
+        saveTeacherSubmission({
+          id: Date.now(),
+          studentName,
+          studentId,
+          scope: selectedScopeLabel,
+          score,
+          total,
+          pct,
+          grade: gradeLabel,
+          timestamp: new Date().toLocaleString()
+        });
+      }
+
+      // Populate Result Screen
+      document.getElementById("resStudentName").textContent = studentName;
+      document.getElementById("resStudentId").textContent = `ID: ${studentId}`;
+      document.getElementById("resScoreFraction").textContent = `${score} / ${total}`;
+      document.getElementById("resPercentage").textContent = `${pct}%`;
+      document.getElementById("resGradeBadge").textContent = gradeLabel;
+
+      const breakdownGrid = document.getElementById("topicBreakdownGrid");
+      breakdownGrid.innerHTML = "";
+      Object.entries(topicStats).forEach(([tTitle, st]) => {
+        const tPct = Math.round((st.correct / st.total) * 100);
+        const card = document.createElement("div");
+        card.className = "p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3";
+        card.innerHTML = `
+          <div class="text-xs font-bold text-slate-800 leading-snug">${tTitle}</div>
+          <div class="shrink-0 px-2.5 py-1 rounded-lg text-xs font-extrabold ${
+            tPct >= 70 ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"
+          }">${st.correct}/${st.total} (${tPct}%)</div>
+        `;
+        breakdownGrid.appendChild(card);
+      });
+
+      document.getElementById("quizScreen").classList.add("hidden");
+      document.getElementById("resultScreen").classList.remove("hidden");
+
+      if (autoNarrate) {
+        speakBritish(
+          `Congratulations ${studentName}! You have completed the quiz. Your final score is ${score} out of ${total}, which is ${pct} percent.`
+        );
+      }
+    }
+
+    function buildEmailReportBody() {
+      const total = activeQuestions.length;
+      const score = calculateScore();
+      const pct = total > 0 ? Math.round((score / total) * 100) : 0;
+      const gradeLabel = getLetterGrade(pct);
+
+      const topicStats = {};
+      activeQuestions.forEach((item, idx) => {
+        if (!topicStats[item.topicTitle]) topicStats[item.topicTitle] = { correct: 0, total: 0 };
+        topicStats[item.topicTitle].total++;
+        if (userAnswers[idx] === item.ans) topicStats[item.topicTitle].correct++;
+      });
+
+      let breakdownLines = "";
+      Object.entries(topicStats).forEach(([tTitle, st]) => {
+        breakdownLines += `- ${tTitle}: ${st.correct}/${st.total}\n`;
+      });
+
+      return (
+        `YT TUTORIAL CENTER FOR KIDS (Contact: 0938017837)\n` +
+        `Grade 3 English Grammar Assessment Result\n` +
+        `==================================================\n` +
+        `Student Full Name: ${studentName}\n` +
+        `Student ID Number: ${studentId}\n` +
+        `Assessment Scope: ${selectedScopeLabel}\n` +
+        `Final Score: ${score} / ${total} (${pct}%)\n` +
+        `Grade Status: ${gradeLabel}\n` +
+        `Date & Time: ${new Date().toLocaleString()}\n\n` +
+        `Topic-by-Topic Breakdown:\n` +
+        `${breakdownLines}`
+      );
+    }
+
+    function sendScoreViaEmail() {
+      const total = activeQuestions.length;
+      const score = calculateScore();
+      const pct = total > 0 ? Math.round((score / total) * 100) : 0;
+
+      const subject = encodeURIComponent(
+        `Grade 3 English Quiz Score - ${studentName} (ID: ${studentId}) - ${score}/${total} (${pct}%)`
+      );
+      const body = encodeURIComponent(buildEmailReportBody());
+      window.location.href = `mailto:${TEACHER_EMAIL}?subject=${subject}&body=${body}`;
+      showToast("✉️", `Opening email client to send score report to ${TEACHER_EMAIL}`);
+    }
+
+    function copyReportToClipboard() {
+      const text = buildEmailReportBody();
+      const tempArea = document.createElement("textarea");
+      tempArea.value = text;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand("copy");
+        showToast("📋", "Score report copied to clipboard!");
+      } catch (e) {
+        showToast("⚠️", "Unable to copy automatically. Please select and copy manually.");
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    function reviewAnswers() {
+      currentIndex = 0;
+      document.getElementById("resultScreen").classList.add("hidden");
+      document.getElementById("quizScreen").classList.remove("hidden");
+      renderQuestion();
+    }
+
+    function resetToStart() {
+      document.getElementById("resultScreen").classList.add("hidden");
+      document.getElementById("quizScreen").classList.add("hidden");
+      document.getElementById("startScreen").classList.remove("hidden");
+      document.getElementById("studentNameInput").value = "";
+      document.getElementById("studentIdInput").value = "";
+    }
+
+    // =========================================================================
+    // 8. TEACHER DASHBOARD PERSISTENCE & RENDERING
+    // =========================================================================
+    function getTeacherSubmissions() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveTeacherSubmission(record) {
+      const list = getTeacherSubmissions();
+      list.unshift(record);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {
+        // Fallback if storage quota exceeded
+      }
+      updateDashboardBadge();
+    }
+
+    function updateDashboardBadge() {
+      const list = getTeacherSubmissions();
+      document.getElementById("dashboardCountBadge").textContent = list.length;
+    }
+
+    function openTeacherDashboard() {
+      const list = getTeacherSubmissions();
+      document.getElementById("teacherTotalRecords").textContent = list.length;
+      const tbody = document.getElementById("teacherTableBody");
+      tbody.innerHTML = "";
+
+      if (list.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8" class="py-8 px-4 text-center text-slate-500 font-medium">
+              No student submissions recorded yet. Complete and submit a quiz to see results here.
+            </td>
+          </tr>
+        `;
+      } else {
+        list.forEach((rec, index) => {
+          const tr = document.createElement("tr");
+          tr.className = "hover:bg-slate-50";
+          const mailSubject = encodeURIComponent(
+            `Grade 3 English Quiz Score - ${rec.studentName} (ID: ${rec.studentId}) - ${rec.score}/${rec.total}`
+          );
+          const mailBody = encodeURIComponent(
+            `Student: ${rec.studentName}\nID: ${rec.studentId}\nScope: ${rec.scope}\nScore: ${rec.score}/${rec.total} (${rec.pct}%)\nGrade: ${rec.grade}\nDate: ${rec.timestamp}`
+          );
+
+          tr.innerHTML = `
+            <td class="py-3 px-4 font-bold text-slate-500">${index + 1}</td>
+            <td class="py-3 px-4 font-bold text-slate-900">${rec.studentName}</td>
+            <td class="py-3 px-4 font-semibold text-indigo-700">${rec.studentId}</td>
+            <td class="py-3 px-4 text-slate-600">${rec.scope}</td>
+            <td class="py-3 px-4 font-extrabold text-emerald-700">${rec.score} / ${rec.total}</td>
+            <td class="py-3 px-4 font-bold">${rec.pct}%</td>
+            <td class="py-3 px-4 text-slate-500">${rec.timestamp}</td>
+            <td class="py-3 px-4">
+              <a href="mailto:${TEACHER_EMAIL}?subject=${mailSubject}&body=${mailBody}" class="inline-block px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold border border-indigo-200">
+                ✉️ Email
+              </a>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      document.getElementById("teacherModal").classList.remove("hidden");
+    }
+
+    function closeTeacherDashboard() {
+      document.getElementById("teacherModal").classList.add("hidden");
+    }
+
+    function exportDashboardCSV() {
+      const list = getTeacherSubmissions();
+      if (list.length === 0) {
+        showToast("⚠️", "No records available to export.");
+        return;
+      }
+      const headers = ["Student Name", "Student ID", "Scope", "Score", "Total", "Percentage", "Grade", "Timestamp"];
+      const rows = list.map(r => [
+        `"${r.studentName.replace(/"/g, '""')}"`,
+        `"${r.studentId.replace(/"/g, '""')}"`,
+        `"${r.scope.replace(/"/g, '""')}"`,
+        r.score,
+        r.total,
+        `${r.pct}%`,
+        `"${r.grade}"`,
+        `"${r.timestamp}"`
+      ]);
+      const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows.map(e => e.join(","))].join("\n");
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement("a");
+      link.setAttribute("href", encodedUri);
+      link.setAttribute("download", "Grade3_English_Quiz_Results.csv");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast("⬇️", "CSV file downloaded.");
+    }
+
+    function clearTeacherRecords() {
+      localStorage.removeItem(STORAGE_KEY);
+      updateDashboardBadge();
+      openTeacherDashboard();
+      showToast("🗑️", "All stored teacher dashboard records have been cleared.");
+    }
+
+    // Initialize dashboard badge on page load
+    window.addEventListener("DOMContentLoaded", () => {
+      updateDashboardBadge();
+    });
+  </script>
+</body>
+</html>
